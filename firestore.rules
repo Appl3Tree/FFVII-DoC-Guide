@@ -1,0 +1,80 @@
+rules_version = '2';
+
+// Hardened standalone Firestore Security Rules for Dirge of Cerberus: Final Fantasy VII Guide (ff7-doc).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validPreferences(prefs) {
+      return prefs is map
+        && prefs.keys().hasAll(['theme', 'spoilerSafe', 'editionMode', 'guideMode'])
+        && prefs.keys().hasOnly(['theme', 'spoilerSafe', 'editionMode', 'guideMode'])
+        && prefs.theme in ['dark', 'light']
+        && prefs.spoilerSafe is bool
+        && prefs.editionMode in ['na-pal-intl', 'jp-2006']
+        && prefs.guideMode in ['completionist', 'story'];
+    }
+
+    function validCheckedMap(c) {
+      return c is map
+        && c.size() <= 2000
+        && (c.size() == 0 || (
+          c.values().hasOnly([true])
+          && !('constructor' in c)
+          && !('prototype' in c)
+          && c.keys().join(',').size() <= 64000
+          && c.keys().join(',').split(',').size() == c.size()
+          && c.keys().join(',').matches('^[a-z0-9][a-z0-9_-]{0,63}(,[a-z0-9][a-z0-9_-]{0,63})*$')
+        ));
+    }
+
+    function validFf7DocDoc(data) {
+      return data is map
+        && data.keys().hasAll([
+          'schemaVersion',
+          'guideSlug',
+          'checked',
+          'preferences',
+          'notes',
+          'lastVisitedStopId',
+          'clientUpdatedAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'schemaVersion',
+          'guideSlug',
+          'checked',
+          'preferences',
+          'notes',
+          'lastVisitedStopId',
+          'clientUpdatedAt',
+          'updatedAt'
+        ])
+        && data.schemaVersion is int
+        && data.schemaVersion == 2
+        && data.guideSlug == 'ff7-doc'
+        && validCheckedMap(data.checked)
+        && validPreferences(data.preferences)
+        && data.notes is string
+        && data.notes.toUtf8().size() <= 16384
+        && data.lastVisitedStopId is string
+        && data.lastVisitedStopId.size() <= 64
+        && data.lastVisitedStopId.matches('^$|^[a-z0-9][a-z0-9_-]{0,63}$')
+        && data.clientUpdatedAt is int
+        && data.clientUpdatedAt >= 0
+        && data.clientUpdatedAt <= 8640000000000000
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{userId}/guides/ff7-doc {
+      allow get, delete: if owns(userId);
+      allow create, update: if owns(userId) && validFf7DocDoc(request.resource.data);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
