@@ -29,12 +29,12 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       'As soon as you hear screams at the next corner, aim up and north to shoot the Dragonfly helicopter and drive it away before it harms the civilians. Clear the doorway ambushes and refill MP at the next street Mako Point.',
       {
         naPalIntl:
-          'Limit Break — If the soldier coming through the first door near this corner drops a Limit Breaker, pick it up. Use one from the Item menu to become Galian Beast for a short time: it fully restores HP, makes your melee attacks stronger, and replaces your gun with homing fireballs.',
+          'Limit Break — When you pick up a Limit Breaker in Kalm, use it from the Item menu to become Galian Beast for a short time: it fully restores HP, makes your melee attacks stronger, and replaces your gun with homing fireballs.',
         jp2006:
           'Limit Break — Once your MP bar turns yellow, press L1 and R1 together to become Galian Beast, which lets Vincent jump higher, hit harder up close, and launch homing fireballs. This form drains MP until it runs out or you press L1 and R1 again.',
       },
       memoryCapsule(2),
-      'Fountain — After the Beast Soldier drags the girl into the cargo container, shoot the beast attacking her mother. Open the container and defend the area until the door finishes opening, about 15 seconds. Watch the upstairs windows and grab the Phoenix Down behind the fountain if needed. Shoot the beast when it rushes out, grab the Cardkey if it drops, and approach the mother and daughter so they count as rescued. Check around the fountain and crates for Potions, a Hi-Potion, and Gil.',
+      'Fountain — After the Beast Soldier drags the girl into the cargo container, shoot the beast attacking her mother. On Normal, defend the container through the 15-second countdown. Watch the upstairs windows and grab the Phoenix Down behind the fountain if needed. Once the door opens, clear the soldiers inside and check their drops for a Phoenix Down and handgun ammo. Walk up to the mother and daughter so both count as rescued. Check around the fountain and crates for Potions, a Hi-Potion, and Gil.',
       memoryCapsule(3),
       {
         naPalIntl:
@@ -320,7 +320,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       'Finish hunting every sewer Sahagin before climbing the final sewer ladder. Inside Shinra Manor, collect Omega Reports #2, #3, and #4 before taking the west 1F path to the boss lab.',
     editionDelta: {
       naPalIntl:
-        'On NA Normal, aim for 33 Sahagin (some guides report 45 — not confirmed). Ex-Hard has 65. Check the counter and clear every alcove and tank wave before climbing the last ladder. Pick up Blizzard Materia in the side branch and the Power Booster behind the half-open shutter.',
+        'On NA Normal, defeat all 33 Sahagin (0/33); Ex-Hard has 65. Check the counter and clear every alcove and tank wave before climbing the last ladder. Pick up Blizzard Materia in the side branch and the Power Booster behind the half-open shutter.',
       jp2006:
         'The sewer side branch holds Thunder Materia instead of Blizzard. Without double-jump, Cait Sith can safely use the ladders if he misses the pipe drop.',
     },

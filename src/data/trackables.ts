@@ -87,7 +87,7 @@ const EXTRA_MISSION_TRACKABLES: TrackableItem[] = [
   { id: 'em-20', label: 'Extra Mission #20: Deep Tower', category: 'extra-mission', editionOnly: 'na-pal-intl' },
   { id: 'em-21', label: 'Extra Mission #21: Cait Versus the Crimson (Cait Sith)', category: 'extra-mission', editionOnly: 'na-pal-intl' },
   { id: 'em-22', label: 'Extra Mission #22: Shinra Manor Prime', category: 'extra-mission', editionOnly: 'na-pal-intl' },
-  { id: 'em-23', label: 'Extra Mission #23: Rampart Rubble', category: 'extra-mission', editionOnly: 'na-pal-intl' },
+  { id: 'em-23', label: 'Extra Mission #23: Rampart Rumble', category: 'extra-mission', editionOnly: 'na-pal-intl' },
   { id: 'em-24', label: 'Extra Mission #24: Contra Kalm', category: 'extra-mission', editionOnly: 'na-pal-intl' },
   { id: 'em-25', label: 'Extra Mission #25: Missilebreaker Deathmatch (Secret White Capsule)', category: 'extra-mission', missable: true, editionOnly: 'na-pal-intl' },
   { id: 'em-26', label: 'Extra Mission #26: Cait Versus the Cerulean (Cait Sith)', category: 'extra-mission', editionOnly: 'na-pal-intl' },

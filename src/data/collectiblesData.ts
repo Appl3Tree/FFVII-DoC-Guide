@@ -286,7 +286,7 @@ export const EX_HARD_S_RANKS: Record<ScoredStageKey, StageSRankThreshold> = {
     mako: '>90%',
     kos: '0',
     time: '<45:00',
-    normalHardNote: 'Aim for 33 Sahagin on NA Normal (some guides list 45 — not confirmed), compared with 65 on Ex-Hard. Check the mission counter before leaving.',
+    normalHardNote: 'Defeat all 33 Sahagin (0/33) on NA Normal, compared with 65 on Ex-Hard. Check the mission counter before leaving.',
   },
   '6': {
     stage: '6',
@@ -374,7 +374,7 @@ export const EX_HARD_S_RANKS: Record<ScoredStageKey, StageSRankThreshold> = {
     mako: '>90%',
     kos: '0',
     time: '<53:20',
-    normalHardNote: 'Use fewer than 14 items for a safe Ex-Hard S-Rank target (BradyGames lists fewer than 17; guides disagree).',
+    normalHardNote: 'Use fewer than 14 items for a safe Ex-Hard S-Rank target (the exact cutoff is hidden in-game, so staying under 14 is the safest target).',
   },
   '12-1': {
     stage: '12-1',
