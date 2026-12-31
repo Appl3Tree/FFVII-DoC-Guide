@@ -516,7 +516,7 @@ export const EX_HARD_CHAPTER_NOTES: ExHardChapterNote[] = [
     id: 'exhard-ch5',
     chapter: 'Ch. 5: Manor of Despair',
     notes: [
-      'Eliminate the Sahagin! quota jumps to 65 (from 33 NA Normal). Check the upper walkway at H-10 for a Silver Moogle Doll.',
+      'Eliminate the Sahagin! has 65 targets on Ex-Hard, up from 33 on NA Normal (some guides list 45 — not confirmed). Check the upper walkway at H-10 for a Silver Moogle Doll.',
       'In the second sewer at G-11, clear the opening 6 Sahagin, then a wave of 4 and three waves of 5 — hold the lane near the G-9 rifle ammo.',
       'The Blizzard Materia side branch holds 5,000 Gil instead. At the E-14 grate, two spitting Sahagin spawn and a survivor flees if wounded, so kill both quickly.',
       'During the freight-lift bridge ambush, watch for extra soldiers dropping from overhead between the side-wall waves. In the manor basement coffin room, the SOLDIER Trooper drops a Silver Moogle Doll.',
@@ -569,7 +569,7 @@ export const EX_HARD_CHAPTER_NOTES: ExHardChapterNote[] = [
       'In the Central Pillar room, clear the close Red Saucers right away from cover at the entry pillar.',
       'In Defeat the Gargoyles #3, several of the 9 marked targets are armored platform guards rather than flying Gargoyles.',
       'Mounting the Gatling Room turret triggers a 3-wave ambush (armored soldiers → Gargoyles → bugs, with a fresh Cardkey between waves) for extra Targets and Chains.',
-      'Use fewer than 14 items to be safe when aiming for an S in the Items Used category.',
+      'Use fewer than 14 items for a safe S in Items Used (BradyGames prints fewer than 17 — not confirmed across all guides).',
     ],
   },
   {

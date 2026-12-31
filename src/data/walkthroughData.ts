@@ -177,7 +177,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       'After Protect the Boy! returns you to the plaza, turn around and re-enter the east building at J-11. Pick up the briefcase beside the door and keep the gun inside. You need it later and cannot buy it.',
     editionDelta: {
       naPalIntl:
-        'Hidden Snipers has 15 targets on NA Normal. Check your mission counter before leaving the area. Pick up the free Hydra rifle in the bar and the Materia Floater along the rooftop escort path.',
+        'Hidden Snipers has 15 targets on NA Normal and 26 on Ex-Hard. For an S in Items Used on Ex-Hard, aim to use fewer than 7. Check your mission counter before leaving the area. On Normal, pick up the free Hydra rifle in the bar and the Materia Floater along the rooftop escort path.',
       jp2006:
         'Model Gun is called Toy Gun here. Pick up the Sniper Scope alongside the Hydra rifle inside the bar.',
     },
@@ -320,7 +320,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       'Finish hunting every sewer Sahagin before climbing the final sewer ladder. Inside Shinra Manor, collect Omega Reports #2, #3, and #4 before taking the west 1F path to the boss lab.',
     editionDelta: {
       naPalIntl:
-        'On NA Normal, the sewer mission counts 33 Sahagin. Check the counter and clear every alcove and tank wave before climbing the last ladder. Pick up Blizzard Materia in the side branch and the Power Booster behind the half-open shutter.',
+        'On NA Normal, aim for 33 Sahagin (some guides report 45 — not confirmed). Ex-Hard has 65. Check the counter and clear every alcove and tank wave before climbing the last ladder. Pick up Blizzard Materia in the side branch and the Power Booster behind the half-open shutter.',
       jp2006:
         'The sewer side branch holds Thunder Materia instead of Blizzard. Without double-jump, Cait Sith can safely use the ladders if he misses the pipe drop.',
     },
@@ -334,7 +334,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       'Past the second Mako Point, explore the left branch first to collect Blizzard Materia (Thunder Materia in JP 2006), then continue down the right branch. At the grate (E-14), snipe the spitting Sahagin from range, and check the Potion and rifle-ammo alcoves (picking up the rifle ammo at D-10 triggers another Sahagin).',
       'Take the Cardkey from the next Sahagin to unlock the optional supply gate. Pick up the ammo inside, defeat the four Sahagin that drop into the trap, and claim the Cardkey and 2,500 Gil from the last one.',
       memoryCapsule(25),
-      'Backtrack east, climb past the Mako Point, and clear the upper walkway of the circular tank room. Press the upper switch, snipe the Sahagin below from the rim, then drop down to finish any late spawns, loot the Potion and Gil crates, and hit the lower center switch. Sweep the exit tunnel to reach 33 Sahagin (NA Normal) before climbing the final sewer ladder.',
+      'Backtrack east, climb past the Mako Point, and clear the upper walkway of the circular tank room. Press the upper switch, snipe the Sahagin below from the rim, then drop down to finish any late spawns, loot the Potion and Gil crates, and hit the lower center switch. Sweep the exit tunnel and check the mission counter before climbing the final sewer ladder.',
       'Freight lift — Clear the guards on the ground and catwalks, then crouch under the half-open roll-up shutter before taking the elevator.',
       memoryCapsule(26),
       'Grab the Power Booster and two Gil cases inside the shutter room, then fight or duck back out under the shutter. On the second lift stop, touch the Mako Point behind the elevator and visit the Jukebox up the stairs if needed. On the third stop, grab the ammo and Mako Point and try the doors at both ends of the bridge — they lock for a side-wall ambush. Clear every wave, then ride the far elevator once the shutters reopen.',

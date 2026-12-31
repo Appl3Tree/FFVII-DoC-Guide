@@ -144,6 +144,11 @@ export function CodexView({ spoilerSafe, focusRequest, onClearFocus }: CodexView
 
       {section === 'bestiary' ? (
         <div className="grid gap-3 md:grid-cols-2">
+          <p className="doc-card rounded-2xl p-4 text-xs text-[var(--ink-secondary)] md:col-span-2">
+            <strong className="text-[var(--ink-primary)]">Enemy HP:</strong>{' '}
+            The PS2 game doesn’t show exact enemy HP, and there’s no published HP table. Use the
+            weak points and attack tips below to plan your fights.
+          </p>
           {filteredBestiary.map((entry) => {
             const nameText =
               spoilerSafe && entry.spoilerAlias

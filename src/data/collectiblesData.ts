@@ -256,7 +256,7 @@ export const EX_HARD_S_RANKS: Record<ScoredStageKey, StageSRankThreshold> = {
     mako: '>90%',
     kos: '0',
     time: '<20:00',
-    normalHardNote: 'Normal/Hard lowers Targets (>70), Crits (>45), Chains (>30), and Items (<6).',
+    normalHardNote: 'Hidden Snipers: 15 on Normal, 26 on Ex-Hard. On Normal and Hard, aim for >70 Targets, >45 Crits, >30 Chains, and <6 Items Used.',
   },
   '4': {
     stage: '4',
@@ -286,7 +286,7 @@ export const EX_HARD_S_RANKS: Record<ScoredStageKey, StageSRankThreshold> = {
     mako: '>90%',
     kos: '0',
     time: '<45:00',
-    normalHardNote: 'Normal/Hard has fewer Sahagin (33 NA Normal vs. 65 Ex-Hard), which lowers Targets, Crits, and Kill Chains.',
+    normalHardNote: 'Aim for 33 Sahagin on NA Normal (some guides list 45 — not confirmed), compared with 65 on Ex-Hard. Check the mission counter before leaving.',
   },
   '6': {
     stage: '6',
@@ -374,7 +374,7 @@ export const EX_HARD_S_RANKS: Record<ScoredStageKey, StageSRankThreshold> = {
     mako: '>90%',
     kos: '0',
     time: '<53:20',
-    normalHardNote: 'On Ex-Hard, use fewer than 14 items to be safe when going for an S in this category.',
+    normalHardNote: 'Use fewer than 14 items for a safe Ex-Hard S-Rank target (BradyGames lists fewer than 17; guides disagree).',
   },
   '12-1': {
     stage: '12-1',
