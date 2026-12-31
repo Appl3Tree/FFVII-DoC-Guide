@@ -137,7 +137,7 @@ export function NotesView({
           onBlur={handleBlur}
           rows={14}
           maxLength={MAX_NOTES_LENGTH}
-          placeholder="Example:&#10;- Ch. 3: Picked up Model Gun under staircase after Protect the Boy!&#10;- Ch. 7 Shera: Stocked 1/10th price ammo&#10;- Ch. 10 Stage Mission 3: Farmed 3 Gold Moogle Dolls → 250k Gil Ultima Weapon!"
+          placeholder="Example:&#10;- Ch. 3: Re-entered J-11 east door for Model Gun right after Protect the Boy!&#10;- Ch. 7 Shera: Stocked 1/10th price ammo&#10;- Ch. 10 Stage Mission 3: Farmed Gold Moogle Dolls (35k sell, ~80k/run) → 250k Gil Ultima Weapon!"
           aria-label="Personal Cerberus Log notes"
           className="doc-input mt-3 w-full rounded-xl p-3.5 font-mono text-xs leading-relaxed"
         />

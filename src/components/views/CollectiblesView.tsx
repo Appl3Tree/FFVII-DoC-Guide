@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
+import { MEMORY_CAPSULES } from '../../data/capsulesData';
 import {
+  CUMULATIVE_S_RANK_SUMMARY,
+  EX_HARD_S_RANK_LIST,
   EXTRA_CAPSULE_COLORS,
   G_REPORTS,
   OMEGA_REPORTS,
@@ -17,6 +20,22 @@ interface CollectiblesViewProps {
 }
 
 type CollTab = 'g-reports' | 'capsules' | 's-rank' | 'omega-reports';
+
+const CAPSULE_CHAPTER_GROUPS: { id: string; label: string; start: number; end: number }[] = [
+  { id: 'ch1', label: 'Ch. 1: Kalm (#1–8)', start: 1, end: 8 },
+  { id: 'ch2', label: 'Ch. 2: Wastes (#9–11)', start: 9, end: 11 },
+  { id: 'ch3', label: 'Ch. 3: Edge (#12–18)', start: 12, end: 18 },
+  { id: 'ch4', label: 'Ch. 4: WRO HQ (#19–22)', start: 19, end: 22 },
+  { id: 'ch5', label: 'Ch. 5: Manor (#23–30)', start: 23, end: 30 },
+  { id: 'ch6', label: 'Ch. 6: Mountain Pass (#31–40)', start: 31, end: 40 },
+  { id: 'ch8-1', label: 'Ch. 8-1: Train Graveyard (#41–49)', start: 41, end: 49 },
+  { id: 'ch8-2', label: 'Ch. 8-2: Central Complex (#50–54)', start: 50, end: 54 },
+  { id: 'ch9', label: 'Ch. 9: Shinra Building (#55–59)', start: 55, end: 59 },
+  { id: 'ch10', label: 'Ch. 10: Deepground (#60–74)', start: 60, end: 74 },
+  { id: 'ch11', label: 'Ch. 11: Reactor 0 (#75–80)', start: 75, end: 80 },
+  { id: 'ch12-1', label: 'Ch. 12-1: Midgar Sky (#81–82)', start: 81, end: 82 },
+];
+
 
 export function CollectiblesView({
   checked,
@@ -117,76 +136,179 @@ export function CollectiblesView({
       )}
 
       {subTab === 'capsules' && (
-        <div className="grid gap-4 lg:grid-cols-2">
-          <div className="doc-card rounded-2xl p-5 text-xs">
-            <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-              Main Story: 82 Memory Capsules (Event Viewer)
-            </h2>
-            <p className="mt-1 text-[var(--ink-secondary)]">
-              Stored in a shared database across playthroughs — once shot, never lost! Chapter 7 (
-              <em>The Shera</em>) has <strong>0</strong> capsules; Capsule #82 in Chapter 12 unlocks
-              only after beating the game with all 3 G-Reports.
-            </p>
-            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {CHAPTER_META.map((ch) => (
-                <div
-                  key={ch.id}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-2.5"
-                >
-                  <p className="font-mono text-[11px] font-bold text-[var(--accent-crimson)]">
-                    {ch.shortLabel}
-                  </p>
-                  <p className="font-display text-base font-bold text-[var(--ink-primary)]">
-                    {ch.capsules} Capsules
-                  </p>
-                  <p className="truncate text-[10px] text-[var(--ink-muted)]">{ch.location}</p>
-                </div>
-              ))}
+        <div className="space-y-4">
+          <div className="grid gap-4 lg:grid-cols-2">
+            <div className="doc-card rounded-2xl p-5 text-xs">
+              <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+                Main Story: 82 Memory Capsules (Event Viewer)
+              </h2>
+              <p className="mt-1 text-[var(--ink-secondary)]">
+                Stored in a shared database across playthroughs — once shot, never lost! Chapter 7 (
+                <em>The Shera</em>) has <strong>0</strong> capsules; Capsule #82 in Chapter 12-1
+                unlocks only after beating the game with all 3 G-Reports. Every individual sightline
+                also appears inline in the Walkthrough tab at the exact moment of play.
+              </p>
+              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {CHAPTER_META.map((ch) => (
+                  <div
+                    key={ch.id}
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-2.5"
+                  >
+                    <p className="font-mono text-[11px] font-bold text-[var(--accent-crimson)]">
+                      {ch.shortLabel}
+                    </p>
+                    <p className="font-display text-base font-bold text-[var(--ink-primary)]">
+                      {ch.capsules} Capsules
+                    </p>
+                    <p className="truncate text-[10px] text-[var(--ink-muted)]">{ch.location}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="doc-card rounded-2xl p-5 text-xs">
+              <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+                Extra Missions: 4-Color Capsule Rules
+              </h2>
+              <div className="mt-3 space-y-2.5">
+                {EXTRA_CAPSULE_COLORS.map((c, idx) => (
+                  <div
+                    key={c.color}
+                    id={`extra-capsule-color-${idx}`}
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-3"
+                  >
+                    <p className="font-bold text-[var(--ink-primary)]">
+                      {c.color} → <span className="text-[var(--accent-brass)]">{c.unlocks}</span>
+                    </p>
+                    <p className="mt-0.5 text-[var(--ink-secondary)]">
+                      How to break: <strong>{c.destroyMethod}</strong>
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
           <div className="doc-card rounded-2xl p-5 text-xs">
             <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-              Extra Missions: 4-Color Capsule Rules
+              All 82 Individual Memory Capsule Aim Spots (Collection Order)
             </h2>
-            <div className="mt-3 space-y-2.5">
-              {EXTRA_CAPSULE_COLORS.map((c, idx) => (
-                <div
-                  key={c.color}
-                  id={`extra-capsule-color-${idx}`}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-3"
-                >
-                  <p className="font-bold text-[var(--ink-primary)]">
-                    {c.color} → <span className="text-[var(--accent-brass)]">{c.unlocks}</span>
-                  </p>
-                  <p className="mt-0.5 text-[var(--ink-secondary)]">
-                    How to break: <strong>{c.destroyMethod}</strong>
-                  </p>
-                </div>
-              ))}
+            <p className="mt-1 text-[var(--ink-secondary)]">
+              Numbered sequentially along the story route (cross-checked against YuGiOhFm2002 #48182,
+              sephirosuy #41417, vinheim #60702, and BradyGames). Expand any chapter below.
+            </p>
+            <div className="mt-3 space-y-2">
+              {CAPSULE_CHAPTER_GROUPS.map((grp) => {
+                const nums: number[] = [];
+                for (let n = grp.start; n <= grp.end; n += 1) nums.push(n);
+                return (
+                  <details
+                    key={grp.id}
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-3"
+                  >
+                    <summary className="cursor-pointer font-mono text-xs font-bold text-[var(--accent-crimson)]">
+                      {grp.label} ({nums.length} total)
+                    </summary>
+                    <ul className="mt-2.5 space-y-1.5 border-t border-[var(--border-subtle)] pt-2.5">
+                      {nums.map((num) => {
+                        const spot = MEMORY_CAPSULES[num as keyof typeof MEMORY_CAPSULES];
+                        return (
+                          <li key={num} className="leading-relaxed text-[var(--ink-primary)]">
+                            <span className="font-mono font-bold text-[var(--accent-brass)]">
+                              #{num}
+                            </span>{' '}
+                            <span className="font-semibold">({spot.sector}):</span> {spot.aim}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </details>
+                );
+              })}
             </div>
           </div>
         </div>
       )}
 
       {subTab === 's-rank' && (
-        <div className="grid gap-3 md:grid-cols-2">
-          {S_RANK_METRICS.map((m) => (
-            <article key={m.id} id={m.id} className="doc-card rounded-2xl p-4 text-xs">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
-                  {m.category}
-                </h2>
-                <span className="doc-badge-brass rounded px-2 py-0.5 font-mono text-[10px] font-bold">
-                  Ch. 1 S: {m.ch1Benchmark}
-                </span>
-              </div>
-              <p className="mt-1 text-[var(--ink-secondary)]">{m.rule}</p>
-              <p className="mt-1.5 text-[var(--ink-primary)]">
-                <strong>S-Rank Tip:</strong> {m.tip}
+        <div className="space-y-4">
+          <div className="grid gap-3 md:grid-cols-2">
+            {S_RANK_METRICS.map((m) => (
+              <article key={m.id} id={m.id} className="doc-card rounded-2xl p-4 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
+                    {m.category}
+                  </h2>
+                  <span className="doc-badge-brass rounded px-2 py-0.5 font-mono text-[10px] font-bold">
+                    Ch. 1 Ex-Hard S: {m.ch1Benchmark}
+                  </span>
+                </div>
+                <p className="mt-1 text-[var(--ink-secondary)]">{m.rule}</p>
+                <p className="mt-1.5 text-[var(--ink-primary)]">
+                  <strong>S-Rank Tip:</strong> {m.tip}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div className="doc-card rounded-2xl p-5 text-xs">
+            <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+              All 13 Scored Stages — Exact Ex-Hard S-Rank Threshold Matrix
+            </h2>
+            <p className="mt-1 text-[var(--ink-secondary)]">
+              Verified against GoeTeeks #44992 and the BradyGames Official Strategy Guide. Ch. 7 (
+              <em>The Shera</em>) has no score screen. Every stage requires <strong>0 KOs</strong>.
+              Normal/Hard lowers Targets, Crits, and Killchains on several stages (noted inline per
+              walkthrough stop).
+            </p>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full min-w-[760px] border-collapse text-left font-mono text-[11px]">
+                <thead>
+                  <tr className="border-b border-[var(--border-strong)] text-[var(--accent-brass)]">
+                    <th className="py-2 pr-3">Stage</th>
+                    <th className="px-2 py-2">Targets</th>
+                    <th className="px-2 py-2">Acc</th>
+                    <th className="px-2 py-2">Damage</th>
+                    <th className="px-2 py-2">Crits</th>
+                    <th className="px-2 py-2">Chains</th>
+                    <th className="px-2 py-2">Items</th>
+                    <th className="px-2 py-2">Magic</th>
+                    <th className="px-2 py-2">Mako</th>
+                    <th className="px-2 py-2">Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {EX_HARD_S_RANK_LIST.map((row) => (
+                    <tr
+                      key={row.stage}
+                      className="border-b border-[var(--border-subtle)] text-[var(--ink-primary)] last:border-none"
+                    >
+                      <td className="py-2 pr-3 font-sans font-semibold">{row.stageLabel}</td>
+                      <td className="px-2 py-2">{row.targets}</td>
+                      <td className="px-2 py-2">{row.accuracy}</td>
+                      <td className="px-2 py-2">{row.damage}</td>
+                      <td className="px-2 py-2">{row.crits}</td>
+                      <td className="px-2 py-2">{row.chains}</td>
+                      <td className="px-2 py-2">{row.items}</td>
+                      <td className="px-2 py-2">{row.magic}</td>
+                      <td className="px-2 py-2">{row.mako}</td>
+                      <td className="px-2 py-2">{row.time}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="mt-3 space-y-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-3 font-mono text-[11px] text-[var(--ink-secondary)]">
+              <p>
+                <strong className="text-[var(--ink-primary)]">Cumulative S (Ex-Hard):</strong>{' '}
+                {CUMULATIVE_S_RANK_SUMMARY.exHard}
               </p>
-            </article>
-          ))}
+              <p>
+                <strong className="text-[var(--ink-primary)]">Cumulative S (Normal/Hard):</strong>{' '}
+                {CUMULATIVE_S_RANK_SUMMARY.normalHard}
+              </p>
+            </div>
+          </div>
         </div>
       )}
 

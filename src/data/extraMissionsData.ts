@@ -455,7 +455,7 @@ export const EX_HARD_CARRYOVER: {
   {
     element: 'Death Penalty',
     carriesOver: false,
-    detail: 'Exclusive to the Ch. 12 Part 2 finale sequence — never carries over to NG+ or Extra Missions.',
+    detail: 'Exclusive to the Ch. 12 Parts 1 & 2 finale sequence — never carries over to NG+ or Extra Missions.',
   },
 ];
 
@@ -463,7 +463,7 @@ export const EX_HARD_CHANGES: string[] = [
   'Menu time NEVER pauses (same as Hard Mode) — pre-configure all 3 weapon slots before entering tough firefights.',
   'Higher enemy stats, increased enemy counts, and altered explosive barrel placements across Chapters 1-12.',
   'Many free Normal/Hard map pickups are removed (e.g., Ch. 1 Fire Materia, Griffon, Cerberus Relief, Short/Long Barrels; Ch. 3 Hydra and Materia Floater).',
-  'Increased Stage Mission quotas: Ch. 1 Save the Abducted Girl! (15s timer -> 30 kills), Ch. 3 Hidden Snipers (13 -> 26), and Ch. 5 Eliminate the Sahagin! (33 -> 65).',
+  'Increased Stage Mission quotas: Ch. 1 Save the Abducted Girl! (15s timer -> 30 kills), Ch. 3 Hidden Snipers (15 NA / 13 Int’l -> 26), and Ch. 5 Eliminate the Sahagin! (33 NA / 45 Int’l -> 65).',
   'Silver Moogle Dolls (5,000 Gil sell value) are added to enemy drops, and Limit Breakers become purchasable in Jukebox shops for 12,000 Gil.',
   'The Model Gun -> Ultima Weapon upgrade chain unlocks right away in Chapter 1 instead of waiting until Chapter 8 Part 2.',
   'Unlocks automatically by beating the main story once on Normal or Hard (alongside all 46 Extra Missions in NA/PAL/JP Int\'l).',

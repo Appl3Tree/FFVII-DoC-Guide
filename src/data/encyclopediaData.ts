@@ -190,7 +190,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     id: 'boss-crystal-feelers',
     name: 'Crystal Feelers',
     category: 'Story Boss',
-    chapters: 'Ch. 12-1',
+    chapters: 'Ch. 12-2',
     weakPoint: '6 Crystals — MELEE ONLY during ~10s open windows',
     keyAttacks: 'Infinitely spawning ambient enemies',
     tactics:
@@ -236,7 +236,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     chapters: 'Ch. 4-6, 8-1, 8-2, 9-11',
     weakPoint: 'Head',
     keyAttacks: 'Upgraded Machine Gun / Rifle fire, melee (50)',
-    tactics: 'Tougher rank-and-file trooper; focus down quickly during the 40-second Ch. 8-2 G-Report #01 defense.',
+    tactics: 'Tougher rank-and-file trooper; snipe quickly during the 40-panel-hit Ch. 8-2 G-Report #01 bulkhead defense.',
   },
   {
     id: 'enemy-dg-commander',
@@ -326,7 +326,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     chapters: 'Ch. 5 (Nibelheim Sewers) & Extra Missions',
     weakPoint: 'Head',
     keyAttacks: 'Spear thrust (20), Water Gun (95)',
-    tactics: 'Watch the Water Gun burst (95 dmg) in narrow sewer tunnels; Ch. 5 Ex-Hard raises the Sahagin quota from 33 to 65.',
+    tactics: 'Watch the Water Gun burst (95 dmg) in narrow sewer tunnels; Ch. 5 Ex-Hard raises the Sahagin quota to 65 (from 33 in NA Normal / 45 in Int’l).',
   },
   {
     id: 'enemy-gargoyle',
@@ -383,7 +383,7 @@ export const JUKEBOX_SECTIONS: JukeboxSectionEntry[] = [
       { name: 'Griffon -> II -> P / S / M (No Tier III!)', cost: '1k -> 2k -> 5k -> 10k -> 17k -> 26k Gil', detail: 'Branches after II into Dueling (P), Sonic (S), or Starry Griffon (M).' },
       { name: 'Hydra -> II -> III -> P / S / M', cost: '1k -> 2k -> 5k -> 10k -> 17k -> 26k Gil', detail: 'Gigant (P, 280 POW), Feather (S, 30 WT), or Velvet Hydra (M, 42 mag).' },
       { name: 'Model Gun -> Silver -> Gold -> Ultima Weapon', cost: 'Found (Ch. 3) -> 15k -> 35k -> 200k = 250k Gil', detail: 'Unlocks Ch. 8-2 (Ch. 1 Ex-Hard); WT 30, SPD 140, POW 200, Acc 200, Mag 99.' },
-      { name: 'Death Penalty', cost: 'Story-equipped (Ch. 12 Part 2 only)', detail: 'Uncustomizable 4th slot (500 all stats, 6 mag); Chapter 12 Part 2 finale only.' },
+      { name: 'Death Penalty', cost: 'Story-equipped (Ch. 12 Parts 1 & 2)', detail: 'Uncustomizable 4th slot (500 all stats, 6 mag); Chapter 12 only (does not carry into NG+).' },
     ],
   },
   {
@@ -416,7 +416,7 @@ export const JUKEBOX_SECTIONS: JukeboxSectionEntry[] = [
     items: [
       { name: 'Fire / Blizzard / Thunder Materia', cost: '1,000 Gil each (WT 30)', detail: '1 Materia per weapon; Thunder Lv.3 hits 999 base power.' },
       { name: 'Cerberus Relief -> beta -> gamma', cost: '1,000 -> 6,500 -> 18,000 Gil (WT 30)', detail: 'Defense Pendant; stacks cleanly with Guard N Barrel.' },
-      { name: 'Power Cross -> beta -> gamma', cost: '1,000 -> 6,500 -> 18,000 Gil (WT 30)', detail: 'Melee damage Pendant; shines on Ch. 12-1 Crystal Feelers.' },
+      { name: 'Power Cross -> beta -> gamma', cost: '1,000 -> 6,500 -> 18,000 Gil (WT 30)', detail: 'Melee damage Pendant; shines on shielded Elites & Ch. 12-2 Crystal Feelers.' },
       { name: 'Recoil Limiter', cost: '16,000 Gil (WT 30)', detail: 'Reduces recoil kick during sustained rapid fire.' },
       { name: 'S / M / L Adjusters -> gamma', cost: 'Found (Ch. 8-1 Red Saucers) -> 15,000 Gil each (WT 30)', detail: 'Short, Medium, or Long range accuracy Pendants.' },
       { name: 'Sniper Scope (Rail Mount)', cost: '1,000 Gil (WT 750)', detail: 'Enables R3 first-person zoom for snipers and Capsules #81/#82.' },

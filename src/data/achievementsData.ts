@@ -59,7 +59,7 @@ export const UNLOCKABLE_MILESTONES: UnlockableMilestoneEntry[] = [
     id: 'ms-omega-reports-all',
     title: 'Collect All 8 Omega Reports',
     category: 'Galleries',
-    requirement: 'Locate Omega Reports #1-#4 (Ch. 5), #5 (Ch. 8-2), #6 (Ch. 10), and #7-#8 (Ch. 12-1).',
+    requirement: 'Locate Omega Reports #1-#4 (Ch. 5), #5 (Ch. 8-1 Trainyard), #6 (Ch. 10), and #7-#8 (Ch. 12-1).',
     tip: 'Optional lore archive documenting Omega and [[SPOILER:Vincent\'s awakened final form|Chaos]] — does not block any ending, but completes your in-game dossier.',
   },
   {
