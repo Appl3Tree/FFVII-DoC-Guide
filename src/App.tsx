@@ -187,7 +187,7 @@ export function App() {
                     <span className="sm:hidden">Dirge of Cerberus</span>
                     <span className="hidden sm:inline">{GUIDE_TITLE}</span>
                   </p>
-                  <p className="truncate font-mono text-[10px] text-[var(--ink-muted)]">
+                  <p className="truncate font-mono text-[11px] text-[var(--ink-muted)]">
                     {activeEdition.shortLabel} · {progress.percent}% · {progress.secretsRemaining}{' '}
                     Secrets Left
                   </p>
@@ -202,9 +202,22 @@ export function App() {
                 className="btn-secondary flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold sm:px-3"
                 aria-label="Open global search (Ctrl+K)"
               >
+                <svg
+                  className="h-4 w-4 shrink-0 sm:hidden"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
                 <span className="hidden sm:inline">Search</span>
-                <span className="sm:hidden">🔍</span>
-                <kbd className="hidden rounded border border-[var(--border-subtle)] bg-[var(--surface-canvas)] px-1.5 py-0.5 font-mono text-[10px] sm:inline">
+                <kbd className="hidden rounded border border-[var(--border-subtle)] bg-[var(--surface-canvas)] px-1.5 py-0.5 font-mono text-[11px] sm:inline">
                   ⌘K
                 </kbd>
               </button>
@@ -223,10 +236,29 @@ export function App() {
               <button
                 type="button"
                 onClick={guide.toggleTheme}
-                className="btn-secondary rounded-xl px-2.5 py-2 text-xs font-semibold"
+                className="btn-secondary inline-flex items-center justify-center rounded-xl px-2.5 py-2 text-xs font-semibold"
                 aria-label={`Switch to ${guide.state.preferences.theme === 'dark' ? 'light' : 'dark'} theme`}
               >
-                {guide.state.preferences.theme === 'dark' ? '☀' : '☾'}
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  {guide.state.preferences.theme === 'dark' ? (
+                    <>
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </>
+                  ) : (
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                  )}
+                </svg>
               </button>
 
               <button
@@ -250,11 +282,13 @@ export function App() {
               </button>
             </div>
           </div>
+        </header>
 
-          <nav
-            aria-label="Primary guide sections"
-            className="mx-auto hidden max-w-7xl items-center gap-0.5 overflow-x-auto px-4 pb-2.5 lg:flex"
-          >
+        <nav
+          aria-label="Primary guide sections"
+          className="doc-topbar hidden border-b border-[var(--border-subtle)] lg:block"
+        >
+          <div className="mx-auto flex max-w-7xl items-center gap-0.5 overflow-x-auto px-4 py-2">
             {NAV_TABS.map((tab) => {
               const active = guide.companion.activeTab === tab.id;
               return (
@@ -280,8 +314,8 @@ export function App() {
             >
               ← FF Hub
             </a>
-          </nav>
-        </header>
+          </div>
+        </nav>
 
         <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
           {guide.companion.activeTab === 'hub' && (

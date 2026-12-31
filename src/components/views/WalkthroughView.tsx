@@ -189,7 +189,7 @@ export function WalkthroughView({
                     <span className="rounded-md bg-[var(--surface-elevated)] px-2 py-0.5 text-[11px] text-[var(--ink-secondary)]">
                       {stop.area}
                     </span>
-                    <span className="doc-badge-brass rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold">
+                    <span className="font-mono text-[11px] text-[var(--ink-muted)]">
                       {stop.capsuleCount} Memory Capsules
                     </span>
                   </div>
