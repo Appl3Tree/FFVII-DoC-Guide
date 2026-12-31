@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { SYNC_STATUS_LABELS } from '../../data/guideMeta';
 import {
   MAX_IMPORT_BYTES,
   MAX_NOTES_LENGTH,
@@ -16,6 +17,20 @@ interface NotesViewProps {
   onImportState: (next: GuideStateV2) => void;
   onResetProgress: () => void;
   onOpenAuth: () => void;
+}
+
+const BACKUP_TOO_LARGE = 'That backup file is too large. Choose a backup file saved by this guide.';
+
+function backupErrorMessage(reason: string): string {
+  if (reason.startsWith('This backup belongs to ')) {
+    return 'That backup file belongs to a different Final Fantasy guide.';
+  }
+  if (reason.startsWith('Backup file exceeds ')) return BACKUP_TOO_LARGE;
+  if (reason === 'Backup file is empty.') return 'That backup file is empty.';
+  if (reason.startsWith('Unsupported backup ')) {
+    return 'This guide can’t read that version of the backup file.';
+  }
+  return 'That file is not a valid Dirge of Cerberus backup file.';
 }
 
 export function NotesView({
@@ -76,15 +91,15 @@ export function NotesView({
     }
     const freshNotes = sanitizeCompanionText(draftRef.current);
     if (freshNotes !== state.notes) onSetNotes(freshNotes);
-    const json = serializeBackupJson({ ...state, notes: freshNotes });
-    const blob = new Blob([json], { type: 'application/json' });
+    const serialized = serializeBackupJson({ ...state, notes: freshNotes });
+    const blob = new Blob([serialized], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = `ff7-doc-guide-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setStatusMsg({ kind: 'ok', text: 'Exported JSON backup cleanly.' });
+    setStatusMsg({ kind: 'ok', text: 'Backup file download started.' });
   };
 
   const handleImport = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -92,19 +107,19 @@ export function NotesView({
     e.target.value = '';
     if (!file) return;
     if (file.size > MAX_IMPORT_BYTES) {
-      setStatusMsg({ kind: 'err', text: 'Backup file exceeds the 512 KiB safety limit.' });
+      setStatusMsg({ kind: 'err', text: BACKUP_TOO_LARGE });
       return;
     }
     try {
       const res = parseBackupJson(await file.text(), allowedIds);
       if (!res.ok) {
-        setStatusMsg({ kind: 'err', text: res.error });
+        setStatusMsg({ kind: 'err', text: backupErrorMessage(res.error) });
         return;
       }
       onImportState(res.state);
       setStatusMsg({
         kind: 'ok',
-        text: `Imported ${Object.keys(res.state.checked).length} checked items and notes safely.`,
+        text: `Loaded ${Object.keys(res.state.checked).length} checked items and your notes.`,
       });
     } catch {
       setStatusMsg({ kind: 'err', text: 'Could not read the selected file.' });
@@ -117,7 +132,7 @@ export function NotesView({
         <div className="flex items-center justify-between gap-2">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson)]">
-              Personal Companion Scratchpad
+              Your Notes
             </p>
             <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
               Cerberus Log &amp; Loadout Notes
@@ -128,8 +143,9 @@ export function NotesView({
           </span>
         </div>
         <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-          Track missing Memory Capsules per chapter, Ultima Weapon Gil progress, or your 3-slot
-          Ex-Hard gun setup. Saved automatically to local storage &amp; cloud sync.
+          Track missing Memory Capsules per chapter, how much Gil you need for the Ultima Weapon, or
+          your favorite three-gun loadout. Saved automatically on this device and synced when signed
+          in.
         </p>
         <textarea
           value={draftNotes}
@@ -137,7 +153,7 @@ export function NotesView({
           onBlur={handleBlur}
           rows={14}
           maxLength={MAX_NOTES_LENGTH}
-          placeholder="Example:&#10;- Ch. 3: Re-entered J-11 east door for Model Gun right after Protect the Boy!&#10;- Ch. 7 Shera: Stocked 1/10th price ammo&#10;- Ch. 10 Stage Mission 3: Farmed Gold Moogle Dolls (35k sell, ~80k/run) → 250k Gil Ultima Weapon!"
+          placeholder="Example:&#10;- Ch. 3: Re-entered the J-11 east door for the Model Gun right after Protect the Boy!&#10;- Ch. 7 Shera: Stocked up on 1/10th-price ammo&#10;- Ch. 10 Stage Mission 3: Farmed Gold Moogle Dolls (35,000 Gil each) toward the 250,000 Gil Ultima Weapon"
           aria-label="Personal Cerberus Log notes"
           className="doc-input mt-3 w-full rounded-xl p-3.5 font-mono text-xs leading-relaxed"
         />
@@ -146,21 +162,24 @@ export function NotesView({
       <section className="space-y-4">
         <div className="doc-card rounded-2xl p-5">
           <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-            Cloud Sync &amp; JSON Backup
+            Cloud Account &amp; Backup Files
           </h2>
           <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-            Sync status: <strong className="font-mono uppercase">{syncStatus}</strong>
+            Status:{' '}
+            <strong className="font-semibold text-[var(--ink-primary)]">
+              {SYNC_STATUS_LABELS[syncStatus]}
+            </strong>
           </p>
           <div className="mt-4 space-y-2.5">
             <button type="button" onClick={onOpenAuth} className="btn-primary w-full rounded-xl px-4 py-2.5 text-xs font-semibold">
-              Manage Cloud Sync Account
+              Manage Cloud Account
             </button>
             <button type="button" onClick={handleExport} className="btn-secondary w-full rounded-xl px-4 py-2.5 text-xs font-semibold">
-              Export JSON Backup
+              Save Backup File
             </button>
             <input ref={fileInputRef} type="file" accept="application/json,.json" onChange={(e) => void handleImport(e)} className="hidden" />
             <button type="button" onClick={() => fileInputRef.current?.click()} className="btn-secondary w-full rounded-xl px-4 py-2.5 text-xs font-semibold">
-              Import JSON Backup
+              Load Backup File
             </button>
           </div>
           {statusMsg && (
@@ -179,10 +198,10 @@ export function NotesView({
 
         <div className="doc-card rounded-2xl p-5">
           <h2 className="font-display text-base font-bold text-[var(--accent-danger)]">
-            Reset Local Progress
+            Reset Saved Progress
           </h2>
           <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-            Clears all checked milestones and notes while preserving theme &amp; edition settings.
+            Clears all checked items and notes while keeping your theme and game version settings.
           </p>
           {!confirmReset ? (
             <button type="button" onClick={() => setConfirmReset(true)} className="doc-btn-danger-soft mt-3 w-full rounded-xl px-4 py-2 text-xs font-semibold">

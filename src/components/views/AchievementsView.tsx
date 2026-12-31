@@ -59,7 +59,7 @@ export function AchievementsView({
     <div className="space-y-5">
       <div className="doc-card rounded-2xl p-5">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson)]">
-          PS2 Definitive 100% Completion &amp; RetroAchievements Set
+          100% Completion &amp; RetroAchievements
         </p>
         <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
           Unlockables, Galleries &amp; RetroAchievements ({doneCount}/{filtered.length})
@@ -67,11 +67,10 @@ export function AchievementsView({
 
         <div id="ra-summary" className="doc-callout-mako mt-3 rounded-xl p-3.5 text-xs text-[var(--ink-primary)]">
           <p className="font-bold">
-            PS2 RetroAchievements Set #{RETROACHIEVEMENTS_SUMMARY.baseSetId} (
-            {RETROACHIEVEMENTS_SUMMARY.baseAchievements} Achievements /{' '}
-            {RETROACHIEVEMENTS_SUMMARY.basePoints} pts) · Bonus Subset:{' '}
-            {RETROACHIEVEMENTS_SUMMARY.subsetName} ({RETROACHIEVEMENTS_SUMMARY.subsetAchievements} /{' '}
-            {RETROACHIEVEMENTS_SUMMARY.subsetPoints} pts)
+            RetroAchievements Main Set ({RETROACHIEVEMENTS_SUMMARY.baseAchievements} Achievements /{' '}
+            {RETROACHIEVEMENTS_SUMMARY.basePoints} pts) · Bonus Challenge:{' '}
+            {RETROACHIEVEMENTS_SUMMARY.subsetName} ({RETROACHIEVEMENTS_SUMMARY.subsetAchievements}{' '}
+            Achievements / {RETROACHIEVEMENTS_SUMMARY.subsetPoints} pts)
           </p>
           <p className="mt-1 text-[var(--ink-secondary)]">
             {RETROACHIEVEMENTS_SUMMARY.pcsx2Tip}

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { EDITION_META, GUIDE_TITLE, NAV_TABS } from './data/guideMeta';
+import { EDITION_META, GUIDE_SUBTITLE, GUIDE_TITLE, NAV_TABS } from './data/guideMeta';
 import { TRACKABLE_ITEMS } from './data/trackables';
 import { useGuideProgress } from './hooks/useGuideProgress';
 import { computeProgressSnapshot, evaluateSecretGates } from './lib/progressAndGate';
@@ -26,10 +26,10 @@ const AchievementsView = lazy(() =>
 );
 
 const SECRET_GATES = [
-  { id: 'gate-g1', label: 'G-Report #01 — Taboo (Ch. 8-2 40s Barricade)', requiredIds: ['grep-01'] },
+  { id: 'gate-g1', label: 'G-Report #01 — Taboo (Ch. 8-2 Bulkhead)', requiredIds: ['grep-01'] },
   { id: 'gate-g2', label: 'G-Report #02 — A Single Record (Ch. 10 N-10)', requiredIds: ['grep-02'] },
   { id: 'gate-g3', label: 'G-Report #03 — Below Midgar (Ch. 11 C-6)', requiredIds: ['grep-03'] },
-  { id: 'gate-model', label: 'Model Gun → Ultima Weapon (Ch. 3 + 250k Gil)', requiredIds: ['pk-ch3-model-gun'] },
+  { id: 'gate-model', label: 'Model Gun → Ultima Weapon (Ch. 3 + 250,000 Gil)', requiredIds: ['pk-ch3-model-gun'] },
 ];
 
 export function App() {
@@ -375,7 +375,7 @@ export function App() {
           <Suspense
             fallback={
               <div className="doc-card rounded-2xl p-8 text-center font-mono text-xs text-[var(--ink-muted)]">
-                Loading Deepground tactical archive…
+                Loading guide section…
               </div>
             }
           >
@@ -422,8 +422,7 @@ export function App() {
 
         <footer className="border-t border-[var(--border-subtle)] py-5 text-center text-xs text-[var(--ink-muted)]">
           <p>
-            Dirge of Cerberus: Final Fantasy VII — Cerberus 100% Tactical Dossier · PS2 NA / PAL /
-            JP International
+            {GUIDE_TITLE} — {GUIDE_SUBTITLE} · PS2 NA / PAL / JP Original &amp; International
           </p>
         </footer>
       </div>

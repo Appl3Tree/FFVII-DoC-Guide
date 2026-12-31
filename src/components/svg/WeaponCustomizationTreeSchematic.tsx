@@ -4,7 +4,7 @@ export function WeaponCustomizationTreeSchematic() {
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson)]">
-            Verified Gunsmith Branching &amp; Ultima Weapon Schematic
+            Weapon Upgrade Paths &amp; Ultima Weapon Overview
           </p>
           <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
             Cerberus · Griffon (No Tier III!) · Hydra · Model Gun → Ultima Weapon (250k Gil)

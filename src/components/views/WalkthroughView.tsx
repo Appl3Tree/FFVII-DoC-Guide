@@ -43,6 +43,7 @@ export function WalkthroughView({
   const [expandedShops, setExpandedShops] = useState<Record<string, boolean>>({});
   const [bestiaryMap, setBestiaryMap] = useState<Record<string, BestiaryEntry> | null>(null);
   const [loadingBestiary, setLoadingBestiary] = useState(false);
+  const editionKey = editionMode === 'jp-2006' ? 'jp2006' : 'naPalIntl';
 
   const visibleStops = useMemo(() => {
     return WALKTHROUGH_STOPS.filter((stop) => {
@@ -104,10 +105,10 @@ export function WalkthroughView({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson)]">
-              Side-by-Side S-Rank Companion
+              Step-by-Step Story Route
             </p>
             <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-              Chapters 1–12 Walkthrough (Inline Bosses, G-Reports &amp; Jukeboxes)
+              Chapters 1–12 Walkthrough
             </h1>
           </div>
           <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-secondary)]">
@@ -156,10 +157,7 @@ export function WalkthroughView({
         {visibleStops.map((stop) => {
           const isDone = checked[stop.id] === true;
           const displayTitle = spoilerSafe && stop.spoilerTitle ? stop.spoilerTitle : stop.title;
-          const edNote =
-            editionMode === 'na-pal-intl'
-              ? stop.editionDelta?.naPalIntl
-              : stop.editionDelta?.jp2006;
+          const edNote = stop.editionDelta?.[editionKey];
 
           return (
             <article
@@ -189,9 +187,11 @@ export function WalkthroughView({
                     <span className="rounded-md bg-[var(--surface-elevated)] px-2 py-0.5 text-[11px] text-[var(--ink-secondary)]">
                       {stop.area}
                     </span>
-                    <span className="font-mono text-[11px] text-[var(--ink-muted)]">
-                      {stop.capsuleCount} Memory Capsules
-                    </span>
+                    {stop.chapterId !== 'ch1' && stop.capsuleCount > 0 && (
+                      <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                        {stop.capsuleCount} Memory Capsules
+                      </span>
+                    )}
                   </div>
                   <h2 className="mt-1 font-display text-lg font-bold text-[var(--ink-primary)]">
                     <SpoilerText text={displayTitle} spoilerSafe={spoilerSafe} />
@@ -202,7 +202,7 @@ export function WalkthroughView({
               {stop.cutoffWarning && (
                 <div className="doc-callout-danger mt-3 rounded-xl px-3.5 py-2.5 text-xs text-[var(--ink-primary)]">
                   <strong className="font-mono uppercase tracking-wider text-[var(--accent-danger)]">
-                    Critical Secret / Cutoff Warning:{' '}
+                    Before you move on:{' '}
                   </strong>
                   <SpoilerText text={stop.cutoffWarning} spoilerSafe={spoilerSafe} />
                 </div>
@@ -211,7 +211,7 @@ export function WalkthroughView({
               {edNote && (
                 <div className="doc-callout-mako mt-3 rounded-xl px-3.5 py-2 text-xs text-[var(--ink-secondary)]">
                   <strong className="font-mono uppercase text-[var(--accent-mako)]">
-                    {editionMode === 'na-pal-intl' ? 'NA/PAL Int’l Note: ' : 'JP 2006 Note: '}
+                    {editionMode === 'na-pal-intl' ? 'NA / PAL / JP International: ' : 'JP Original: '}
                   </strong>
                   <SpoilerText text={edNote} spoilerSafe={spoilerSafe} />
                 </div>
@@ -222,11 +222,14 @@ export function WalkthroughView({
               </p>
 
               <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-[var(--ink-primary)]">
-                {stop.steps.map((step, i) => (
-                  <li key={i} className="leading-relaxed">
-                    <SpoilerText text={step} spoilerSafe={spoilerSafe} />
-                  </li>
-                ))}
+                {stop.steps.map((step, i) => {
+                  const text = typeof step === 'string' ? step : step[editionKey];
+                  return text ? (
+                    <li key={i} className="leading-relaxed">
+                      <SpoilerText text={text} spoilerSafe={spoilerSafe} />
+                    </li>
+                  ) : null;
+                })}
               </ol>
 
               {stop.pickups.length > 0 && (
@@ -315,7 +318,7 @@ export function WalkthroughView({
               {stop.inlineEnemies.length > 0 && (
                 <div className="mt-4">
                   <p className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-                    Inline Area Bosses &amp; Enemies (Click to Inspect Weak Points &amp; Tactics)
+                    Area Bosses &amp; Enemies (Click to Check Weak Points &amp; Tips)
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {stop.inlineEnemies.map((enemyName) => {
@@ -399,7 +402,7 @@ export function WalkthroughView({
                     aria-expanded={Boolean(expandedShops[stop.id])}
                     className="btn-secondary rounded-lg px-3 py-1.5 text-xs font-semibold"
                   >
-                    {expandedShops[stop.id] ? 'Hide' : 'Show'} Inline Jukebox Terminal Stock (
+                    {expandedShops[stop.id] ? 'Hide' : 'Show'} Jukebox Shop Stock (
                     {stop.inlineShops.length})
                   </button>
                   {expandedShops[stop.id] && (

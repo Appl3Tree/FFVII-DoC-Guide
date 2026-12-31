@@ -45,10 +45,10 @@ export function WeaponsView({
     <div className="space-y-5">
       <div className="doc-card rounded-2xl p-5">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson)]">
-          Cerberus Gunsmith, Ultima Weapon &amp; Materia Floater System
+          How to Build and Upgrade Your Guns
         </p>
         <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-          Weapon Frames, Barrels/Options, Materia &amp; Limit Breaks
+          Gun Frames, Parts, Materia &amp; Limit Breaks
         </h1>
         <div className="mt-3 flex flex-wrap gap-2">
           {[
@@ -77,6 +77,19 @@ export function WeaponsView({
 
       {subTab === 'frames' && (
         <div className="grid gap-3 md:grid-cols-2">
+          <div className="doc-card rounded-2xl p-4 text-xs text-[var(--ink-secondary)] md:col-span-2">
+            <p>
+              <strong>Stats:</strong> WT is weight, SPD is firing speed, POW is power, and RNG is
+              range. Accuracy is listed at short, medium, and long range, and Mag is the number of
+              rounds in the magazine.
+            </p>
+            {isJp && (
+              <p className="mt-1.5">
+                These numbers are for the later releases. Some frame stats differ in the original
+                Japanese release, which does not have the Magazine upgrade branch.
+              </p>
+            )}
+          </div>
           {WEAPON_FRAMES.map((frame) => (
             <article key={frame.id} id={frame.id} className="doc-card rounded-2xl p-4 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">

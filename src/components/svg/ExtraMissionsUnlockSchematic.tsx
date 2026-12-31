@@ -4,7 +4,7 @@ export function ExtraMissionsUnlockSchematic() {
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson)]">
-            Verified 46 Extra Missions &amp; 4-Color Capsule Rules (NA / PAL / JP Int&apos;l)
+            46 Extra Missions &amp; 4-Color Capsule Rules (NA / PAL / JP Int&apos;l)
           </p>
           <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
             5 Secret White-Capsule Unlocks &amp; Gallery Capsule Destruction Methods

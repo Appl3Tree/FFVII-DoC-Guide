@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   EX_HARD_CARRYOVER,
   EX_HARD_CHANGES,
+  EX_HARD_CHAPTER_NOTES,
   EXTRA_MISSIONS,
 } from '../../data/extraMissionsData';
 import { resolveSpoilerString } from '../../lib/spoilerText';
@@ -69,8 +70,11 @@ export function ExtraMissionsView({
           NA / PAL / JP International Postgame ({clearedCount}/46 Cleared)
         </p>
         <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-          All 46 Extra Missions &amp; Ex-Hard NG+ Mode
+          All 46 Extra Missions &amp; Ex-Hard New Game+
         </h1>
+        <a href="#ex-hard-chapter-changes" className="mt-2 inline-block text-xs font-semibold text-[var(--accent-mako)] underline">
+          Jump to Ex-Hard chapter notes
+        </a>
         {editionMode === 'jp-2006' && (
           <div className="doc-callout-brass mt-3 rounded-xl p-3 text-xs text-[var(--ink-primary)]">
             <strong>JP Original (2006) Note:</strong> Extra Missions and Ex-Hard Mode were added in
@@ -157,11 +161,11 @@ export function ExtraMissionsView({
         ))}
       </div>
 
-      {/* Ex-Hard Mode & NG+ Carry-Over */}
+      {/* Ex-Hard Mode & New Game+ Carry-Over */}
       <section className="grid gap-4 lg:grid-cols-2">
         <div className="doc-card rounded-2xl p-5 text-xs">
           <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-            Ex-Hard Mode NG+ Carry-Over Rules
+            Ex-Hard New Game+ Carry-Over Rules
           </h2>
           <div className="mt-3 space-y-2">
             {EX_HARD_CARRYOVER.map((row, idx) => (
@@ -188,13 +192,43 @@ export function ExtraMissionsView({
 
         <div className="doc-card rounded-2xl p-5 text-xs">
           <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-            Verified Ex-Hard Difficulty Changes
+            What Changes in Ex-Hard Mode
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-4 text-[var(--ink-primary)]">
             {EX_HARD_CHANGES.map((line, i) => (
               <li key={i}>{line}</li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section id="ex-hard-chapter-changes" className="doc-card rounded-2xl p-5 text-xs">
+        <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+          Chapter-by-Chapter Ex-Hard Route Differences
+        </h2>
+        <p className="mt-1 text-[var(--ink-secondary)]">
+          Clear Normal or Hard to unlock Ex-Hard. Check what changes in each chapter, from extra
+          mission targets to the Manaheart drop in Chapter 6.
+        </p>
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          {EX_HARD_CHAPTER_NOTES.map((entry) => (
+            <div
+              key={entry.id}
+              id={entry.id}
+              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-3.5"
+            >
+              <p className="font-display text-sm font-bold text-[var(--accent-crimson)]">
+                {entry.chapter}
+              </p>
+              <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[var(--ink-primary)]">
+                {entry.notes.map((note, idx) => (
+                  <li key={idx} className="leading-relaxed">
+                    <SpoilerText text={note} spoilerSafe={spoilerSafe} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
     </div>

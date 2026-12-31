@@ -1,4 +1,4 @@
-import { CHAPTER_META, EDITION_META } from '../../data/guideMeta';
+import { CHAPTER_META, EDITION_META, GUIDE_MODE_LABELS, GUIDE_SUBTITLE } from '../../data/guideMeta';
 import { WALKTHROUGH_STOPS } from '../../data/walkthroughData';
 import type { ProgressSnapshot, SecretGateStatus } from '../../lib/progressAndGate';
 import type { ChapterId, EditionMode, GuideMode, NavTabId } from '../../types/guide';
@@ -44,21 +44,22 @@ export function HubView({
           <div className="max-w-2xl space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="doc-badge-crimson rounded-full px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider">
-                Cerberus 100% Tactical Dossier
+                {GUIDE_SUBTITLE}
               </span>
               <span className="doc-badge-brass rounded-full px-3 py-1 font-mono text-[11px] font-semibold">
-                {ed.shortLabel} · 82 Capsules · 46 Extra Missions
+                {ed.shortLabel} · 12 Chapters · 100% Checklist
               </span>
             </div>
             <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-3xl md:text-4xl">
               Dirge of Cerberus: Final Fantasy VII
             </h1>
             <p className="text-sm leading-relaxed text-[var(--ink-secondary)] md:text-base">
-              Complete PS2 100% guide across all <strong>12 Chapters</strong> with S-Rank benchmarks,
-              all <strong>3 G-Reports</strong> (Secret Ending), <strong>82 Memory Capsules</strong>,{' '}
-              <strong>Ch. 3 Model Gun → Ultima Weapon</strong> (250k Gil), <strong>Cerberus / Griffon / Hydra</strong>{' '}
-              customization, <strong>46 Extra Missions</strong> (5 Secret White Capsules),{' '}
-              <strong>Ex-Hard Mode</strong>, and <strong>173 RetroAchievements</strong>.
+              Follow all <strong>12 Chapters</strong> step by step with boss strategies,{' '}
+              <strong>3 G-Reports</strong> for the Secret Ending, all{' '}
+              <strong>82 Memory Capsules</strong>, and the upgrades that turn the{' '}
+              <strong>Model Gun into the Ultima Weapon</strong>. The guide also covers weapon
+              customization, postgame challenges, and{' '}
+              <strong>173 RetroAchievements</strong>.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <button
@@ -124,7 +125,7 @@ export function HubView({
       <section className="grid gap-4 lg:grid-cols-3">
         <div className="doc-card rounded-2xl p-5 lg:col-span-2">
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson)]">
-            Active Edition Lens
+            Game Version
           </p>
           <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
             NA / PAL / JP International vs. JP Original (Jan 2006)
@@ -182,13 +183,13 @@ export function HubView({
                     : 'border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--ink-secondary)]'
                 }`}
               >
-                {gm === 'completionist' ? '100% + Ex-Hard' : 'Story + Secret Ending'}
+                {GUIDE_MODE_LABELS[gm]}
               </button>
             ))}
           </div>
           <div className="mt-4 space-y-1.5 border-t border-[var(--border-subtle)] pt-3">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-              Secret Ending &amp; Ultima Gates
+              Secret Ending &amp; Ultima Weapon Checklist
             </p>
             {gates.map((gate) => (
               <div key={gate.id} className="flex items-center justify-between gap-2 text-xs">
@@ -212,14 +213,14 @@ export function HubView({
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson)]">
-              Chapter-by-Chapter Telemetry (82 Memory Capsules)
+              Chapter Progress (82 Memory Capsules Total)
             </p>
             <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
               All 12 Story Chapters
             </h2>
           </div>
           <span className="font-mono text-xs text-[var(--ink-muted)]">
-            Click any Chapter to open its S-Rank walkthrough
+            Click any chapter to open its walkthrough
           </span>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -234,7 +235,7 @@ export function HubView({
               >
                 <div className="flex items-center justify-between gap-1">
                   <span className="font-mono text-[11px] font-bold text-[var(--accent-crimson)]">
-                    {ch.shortLabel} · {ch.capsules} Cap.
+                    {ch.shortLabel}{ch.capsules > 0 && ` · ${ch.capsules} capsules`}
                   </span>
                   <span className="font-mono text-[11px] font-bold text-[var(--ink-primary)]">
                     {stat.percent}%

@@ -45,7 +45,9 @@ export function CodexView({ spoilerSafe, focusRequest, onClearFocus }: CodexView
         visibleName.toLowerCase().includes(q) ||
         entry.chapters.toLowerCase().includes(q) ||
         entry.weakPoint.toLowerCase().includes(q) ||
-        visibleTactics.toLowerCase().includes(q)
+        visibleTactics.toLowerCase().includes(q) ||
+        (entry.referenceTip !== undefined &&
+          resolveSpoilerString(entry.referenceTip, spoilerSafe).toLowerCase().includes(q))
       );
     });
   }, [query, category, spoilerSafe]);
@@ -68,7 +70,7 @@ export function CodexView({ spoilerSafe, focusRequest, onClearFocus }: CodexView
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson)]">
-              On-Demand Reference Encyclopedia
+              Enemy Weak Points &amp; Shop Prices
             </p>
             <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
               Bestiary ({BESTIARY_ENTRIES.length} Bosses &amp; Foes) &amp; Jukebox Terminals
@@ -167,6 +169,11 @@ export function CodexView({ spoilerSafe, focusRequest, onClearFocus }: CodexView
                 <p className="mt-1 text-[var(--ink-primary)]">
                   <SpoilerText text={entry.tactics} spoilerSafe={spoilerSafe} />
                 </p>
+                {entry.referenceTip && (
+                  <p className="mt-1 text-[11px] text-[var(--accent-mako)]">
+                    <SpoilerText text={entry.referenceTip} spoilerSafe={spoilerSafe} />
+                  </p>
+                )}
               </article>
             );
           })}

@@ -135,7 +135,7 @@ export function CommandPalette({
               setQuery(e.target.value);
               setActiveIndex(0);
             }}
-            placeholder="Search Ch. 1–12, G-Reports, Ultima Weapon, 46 Extra Missions, Tsviets, Jukebox…"
+            placeholder="Search for a chapter, item, enemy, or shop…"
             aria-label="Search Dirge of Cerberus guide"
             className="w-full rounded-lg bg-transparent px-1 py-0.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
           />
@@ -208,8 +208,8 @@ export function CommandPalette({
         <div className="flex items-center justify-between border-t border-[var(--border-subtle)] px-4 py-2 text-[11px] text-[var(--ink-muted)]">
           <span>
             {loadingExtended
-              ? 'Loading Gunsmith, 46 Extra Missions & Bestiary index…'
-              : `${allDocs.length} indexed entries`}
+              ? 'Loading more guide entries…'
+              : `${allDocs.length} searchable entries`}
           </span>
           <span className="font-mono">↑↓ navigate · Enter open</span>
         </div>

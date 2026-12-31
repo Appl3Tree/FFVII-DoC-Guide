@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { EDITION_META } from '../../data/guideMeta';
+import { EDITION_META, GUIDE_MODE_LABELS } from '../../data/guideMeta';
 import { TRACKABLE_MAP } from '../../data/trackables';
 import { resolveSpoilerString } from '../../lib/spoilerText';
 import type { SyncConflict } from '../../types/guide';
@@ -40,7 +40,7 @@ export function SyncConflictModal({
     conflict.localState.preferences.guideMode !== conflict.cloudState.preferences.guideMode;
   const spoilerDiffers =
     conflict.localState.preferences.spoilerSafe !== conflict.cloudState.preferences.spoilerSafe;
-  const formatTime = (ts: number) => (ts > 0 ? new Date(ts).toLocaleString() : 'Not timestamped');
+  const formatTime = (ts: number) => (ts > 0 ? new Date(ts).toLocaleString() : 'No save date');
 
   return (
     <div
@@ -51,10 +51,10 @@ export function SyncConflictModal({
     >
       <div className="doc-card w-full max-w-2xl rounded-2xl p-6 shadow-2xl">
         <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-brass)]">
-          Sync Conflict Detected
+          Two Different Saves
         </p>
         <h2 id="conflict-modal-title" className="font-display text-xl font-bold text-[var(--ink-primary)]">
-          Reconcile Your Dirge of Cerberus Progress
+          Choose Which Progress to Keep
         </h2>
         <p className="mt-1 text-sm text-[var(--ink-secondary)]">
           This device and your cloud save differ in checked items, notes, or preferences.
@@ -79,7 +79,7 @@ export function SyncConflictModal({
               )}
               {guideModeDiffers && (
                 <p className="mt-1 text-[11px] text-[var(--ink-secondary)]">
-                  Playstyle: <strong>{side.state.preferences.guideMode}</strong>
+                  Playstyle: <strong>{GUIDE_MODE_LABELS[side.state.preferences.guideMode]}</strong>
                 </p>
               )}
               {spoilerDiffers && (
@@ -92,10 +92,10 @@ export function SyncConflictModal({
                   Notes: {side.state.notes.trim().length} chars
                 </p>
               )}
-              <p className="mt-2 text-xs text-[var(--ink-muted)]">Unique ({side.unique.length}):</p>
+              <p className="mt-2 text-xs text-[var(--ink-muted)]">Only in this save ({side.unique.length}):</p>
               <ul className="mt-1.5 max-h-36 space-y-1 overflow-y-auto text-xs text-[var(--ink-secondary)]">
                 {side.unique.length === 0 ? (
-                  <li className="italic text-[var(--ink-muted)]">No unique items</li>
+                  <li className="italic text-[var(--ink-muted)]">No extra checked items</li>
                 ) : (
                   side.unique.slice(0, 12).map((id) => (
                     <li key={id} className="truncate">
@@ -110,13 +110,13 @@ export function SyncConflictModal({
 
         <div className="mt-5 flex flex-wrap justify-end gap-2">
           <button type="button" onClick={() => onResolve('local')} className="btn-secondary rounded-xl px-4 py-2 text-sm font-semibold">
-            Keep Local
+            Keep This Device’s Save
           </button>
           <button type="button" onClick={() => onResolve('cloud')} className="btn-secondary rounded-xl px-4 py-2 text-sm font-semibold">
-            Keep Cloud
+            Keep Cloud Save
           </button>
           <button ref={mergeBtnRef} type="button" onClick={() => onResolve('merge')} className="btn-primary rounded-xl px-4 py-2 text-sm font-semibold">
-            Merge Both (Recommended)
+            Combine Both Saves
           </button>
         </div>
       </div>

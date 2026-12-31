@@ -76,7 +76,7 @@ export interface WalkthroughStop {
     jp2006: string;
   };
   summary: string;
-  steps: string[];
+  steps: (string | { naPalIntl?: string; jp2006?: string })[];
   pickups: WalkthroughPickup[];
   inlineEnemies: string[];
   inlineShops?: InlineShopEntry[];
@@ -160,6 +160,7 @@ export interface BestiaryEntry {
   weakPoint: string;
   keyAttacks: string;
   tactics: string;
+  referenceTip?: string;
 }
 
 export interface JukeboxSectionEntry {

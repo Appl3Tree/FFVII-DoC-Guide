@@ -95,7 +95,7 @@ export const CORE_SEARCH_DOCS: SearchDoc[] = [
         stop.chapterLabel,
         stop.area,
         stop.summary,
-        ...stop.steps,
+        ...stop.steps.flatMap((step) => typeof step === 'string' ? [step] : Object.values(step)),
         stop.capsuleCount + ' memory capsules',
         ...(stop.cutoffWarning ? [stop.cutoffWarning] : []),
         ...stop.inlineEnemies.map((enemy) => {
@@ -173,8 +173,8 @@ export const CORE_SEARCH_DOCS: SearchDoc[] = [
   ...S_RANK_METRICS.map((m) =>
     makeDoc({
       id: 'srank:' + m.id,
-      title: 'S-Rank Metric: ' + m.category,
-      subtitle: 'Ch. 1 Benchmark ' + m.ch1Benchmark + ' · ' + m.rule,
+      title: 'S-Rank: ' + m.category,
+      subtitle: 'Chapter 1 Ex-Hard goal: ' + m.ch1Benchmark + ' · ' + m.rule,
       tab: 'collectibles',
       targetId: m.id,
       keywords: m.tip + ' s-rank evaluation grade benchmark',
@@ -321,6 +321,18 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
           }),
         ),
 
+        ...missionsMod.EX_HARD_CHAPTER_NOTES.map((entry) =>
+          makeDoc({
+            id: 'exhard-note:' + entry.id,
+            title: 'Ex-Hard Route: ' + entry.chapter,
+            subtitle: entry.notes[0] ?? '',
+            tab: 'extra-missions',
+            targetId: entry.id,
+            keywords: 'ex-hard ng+ new game plus ' + entry.chapter + ' ' + entry.notes.join(' '),
+            badge: 'Ex-Hard',
+          }),
+        ),
+
         ...achievementsMod.UNLOCKABLE_MILESTONES.map((ms) =>
           makeDoc({
             id: 'ms:' + ms.id,
@@ -335,14 +347,10 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
 
         makeDoc({
           id: 'ra:summary',
-          title:
-            'RetroAchievements PS2 Set #' +
-            achievementsMod.RETROACHIEVEMENTS_SUMMARY.baseSetId +
-            ' & Subset #' +
-            achievementsMod.RETROACHIEVEMENTS_SUMMARY.subsetId,
+          title: 'RetroAchievements Main Set & Level 1 Hard S-Rank Bonus',
           subtitle:
             achievementsMod.RETROACHIEVEMENTS_SUMMARY.baseAchievements +
-            ' Base (' +
+            ' Main (' +
             achievementsMod.RETROACHIEVEMENTS_SUMMARY.basePoints +
             ' pts) + ' +
             achievementsMod.RETROACHIEVEMENTS_SUMMARY.subsetAchievements +
@@ -351,14 +359,12 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
           tab: 'achievements',
           targetId: 'ra-summary',
           keywords:
-            achievementsMod.RETROACHIEVEMENTS_SUMMARY.author +
-            ' ' +
             achievementsMod.RETROACHIEVEMENTS_SUMMARY.pcsx2Tip +
             ' ' +
             achievementsMod.RETROACHIEVEMENTS_SUMMARY.sampleAchievements
               .map((a) => a.name + ' ' + a.note)
               .join(' ') +
-            ' retroachievements pcsx2 jukebox snowpin lv1 hard s rank',
+            ' retroachievements pcsx2 jukebox lv1 hard s rank',
           badge: 'RetroAchievements',
         }),
 
@@ -377,6 +383,8 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
               b.keyAttacks +
               ' ' +
               b.tactics +
+              ' ' +
+              (b.referenceTip ?? '') +
               ' bestiary boss enemy codex',
             badge: b.category,
           }),

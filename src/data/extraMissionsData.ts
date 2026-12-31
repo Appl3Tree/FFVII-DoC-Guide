@@ -8,7 +8,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Reach the Goal Point within 10 minutes.',
     category: 'Standard',
-    tip: 'Opening Extra Mission using your latest completed save loadout; practice speed-dashing and scan for colored gallery capsules.',
+    tip: 'This mission uses the gear from your latest clear file. Dash between fights to save time, and watch for colored capsules that unlock gallery entries.',
   },
   {
     id: 'em-02',
@@ -17,16 +17,16 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Defeat the Black Widows.',
     category: 'Boss Rematch',
-    tip: 'Bring Materia Floater gamma + Materia Booster + Thunder Materia to erase each Black Widow in a few Thundaga casts.',
+    tip: 'Equip Thunder Materia with Materia Floater gamma and Materia Booster. A few Thundaga casts take down each Black Widow.',
   },
   {
     id: 'em-03',
     number: 3,
     name: 'Wastelings',
     playable: 'Vincent',
-    objective: 'Defeat the Dual Horn and accompanying adds.',
+    objective: 'Defeat the Dual Horn and the enemies around it.',
     category: 'Standard',
-    tip: 'Target the Dual Horn belly weak point and sidestep its 100-dmg Charge and 120-dmg Thrust Up blowbacks.',
+    tip: 'Aim for the Dual Horn’s belly. Sidestep its Charge (100 damage) and Thrust Up (120 damage); both can knock you back.',
   },
   {
     id: 'em-04',
@@ -35,16 +35,16 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Score 100 kills using Magic only.',
     category: 'Standard',
-    tip: 'Equip Manasoul (or Materia Booster) + Materia Floater gamma + Fire/Thunder and chain Mako Points continuously.',
+    tip: 'Equip Manasoul or Materia Booster alongside Materia Floater gamma and Fire or Thunder. Move from one Mako Point to the next to keep your MP up.',
   },
   {
     id: 'em-05',
     number: 5,
     name: 'Deep Labyrinth',
     playable: 'Vincent',
-    objective: 'Navigate the labyrinth and reach the Goal Point.',
+    objective: 'Find your way through the maze to the Goal Point.',
     category: 'Standard',
-    tip: 'Look carefully for the White Memory Capsule beside an explosive barrel/mine — detonating it unlocks Secret Mission #6 (Boxemon)!',
+    tip: 'Find the White Capsule near an explosive barrel or mine. Break it with the blast to unlock Mission #6, Boxemon.',
   },
   {
     id: 'em-06',
@@ -54,7 +54,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     objective: 'Defeat the 3 hidden Cactuars inside wooden boxes.',
     category: 'Secret (White Capsule)',
     unlockNote: 'Unlocked by destroying the White Capsule in Mission #5 (Deep Labyrinth) with an explosive barrel or mine.',
-    tip: 'Beware the trapped box hiding a Dual Horn; remember Extra Mission Cactuars fight back with Kick (200) and Thousand Needles (10x44)!',
+    tip: 'One box hides a Dual Horn. The Cactuars fight back here: their Kick deals 200 damage and Thousand Needles hits 10 times for 44 each.',
   },
   {
     id: 'em-07',
@@ -72,7 +72,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Defeat all Gargoyles.',
     category: 'Standard',
-    tip: 'Watch for the Gargoyle shake/shriek telegraph before Supersonic Wave (95 dmg) and snipe their heads with Ultima Weapon or Hydra.',
+    tip: 'A Gargoyle shakes and shrieks before Supersonic Wave (95 damage). Dodge to the side, then aim for its head with Ultima Weapon or Hydra.',
   },
   {
     id: 'em-09',
@@ -81,7 +81,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Cait Sith',
     objective: 'Defeat 100 enemies as Cait Sith.',
     category: 'Cait Sith',
-    tip: 'Keep moving with Cait Sith melee and jump mobility; avoid getting cornered by heavy gunfire.',
+    tip: 'As Cait Sith, jump past enemies and hit them up close. Keep moving so the gunners don’t trap you in a corner.',
   },
   {
     id: 'em-10',
@@ -90,7 +90,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Survive Dragonfly missile barrages for 3 minutes.',
     category: 'Standard',
-    tip: 'Equip Guard N Barrel + Cerberus Relief gamma for maximum Defense, keep dashing, and deflect incoming rockets with Square.',
+    tip: 'Equip Guard N Barrel and Cerberus Relief gamma to reduce damage. Keep moving and dash sideways just before a rocket reaches you.',
   },
   {
     id: 'em-11',
@@ -99,7 +99,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Collect all EX Medals within 5 minutes.',
     category: 'Standard',
-    tip: 'Use a lightweight WT 30 frame (Ultima Weapon or Feather Hydra) + Gale S Barrel to maximize sprint and double-jump speed.',
+    tip: 'Pair Gale S Barrel with Ultima Weapon or Feather Hydra. Both are lightweight frames (30 weight) that make it easier to move quickly on the route.',
   },
   {
     id: 'em-12',
@@ -108,7 +108,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Destroy 100 targets across elevated platforms.',
     category: 'Standard',
-    tip: 'Watch your footing — falling off triggers a strict 4-second death timer if you cannot climb back instantly.',
+    tip: 'Watch your footing on the platforms. If you fall, you have four seconds to get back up or you lose the mission.',
   },
   {
     id: 'em-13',
@@ -117,7 +117,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Collect all EX Medals starting with very low ammo.',
     category: 'Standard',
-    tip: 'Conserve starting rounds with melee and magic casts until you grab map ammo drops along the medal route.',
+    tip: 'Use melee and magic to save your starting ammo. Pick up more rounds as you collect medals.',
   },
   {
     id: 'em-14',
@@ -126,7 +126,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Score 100 kills using Melee only.',
     category: 'Standard',
-    tip: 'Equip Bayonet Rifle + Power Cross gamma + Cerberus Relief gamma for devastating 3-hit melee strings.',
+    tip: 'Equip Bayonet Rifle and Power Cross gamma to make your three-hit melee combos stronger. Add Cerberus Relief gamma to take less damage.',
   },
   {
     id: 'em-15',
@@ -135,7 +135,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Defeat Azul and Rosso simultaneously.',
     category: 'Boss Rematch',
-    tip: 'Focus mobile Rosso first with Ultima Weapon / Quantum Cerberus while keeping arena pillars between you and Azul.',
+    tip: 'Fight Rosso first with Ultima Weapon or Quantum Cerberus. Keep a pillar between you and Azul while you deal with her.',
   },
   {
     id: 'em-16',
@@ -144,7 +144,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Find the hidden EX Medal within 15 minutes.',
     category: 'Standard',
-    tip: 'Clear Sahagin and sewer alcoves methodically using the mini-map so you do not loop back through cleared tunnels.',
+    tip: 'Clear the Sahagin and check each sewer alcove. Use the map so you don’t waste time circling back through tunnels you’ve searched.',
   },
   {
     id: 'em-17',
@@ -162,17 +162,17 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Reach the Goal Point within 15 minutes.',
     category: 'Standard',
-    tip: 'Hunt down the hidden White Memory Capsule and blow it up with a nearby barrel/mine to unlock Secret Mission #19 (Chamber of Ghosts)!',
+    tip: 'Find the hidden White Capsule and set off the nearby barrel or mine to break it. That unlocks Mission #19, Chamber of Ghosts.',
   },
   {
     id: 'em-19',
     number: 19,
     name: 'Chamber of Ghosts',
     playable: 'Vincent',
-    objective: 'Exorcise the teleporting red soldier.',
+    objective: 'Defeat the red soldier that teleports around the room.',
     category: 'Secret (White Capsule)',
     unlockNote: 'Unlocked by destroying the White Capsule in Mission #18 (Badlands) with an explosive barrel or mine.',
-    tip: 'Keep your camera rotating on high sensitivity and punish the red soldier immediately each time it flickers back into visibility.',
+    tip: 'Turn up camera sensitivity if you’re struggling to follow the soldier. Keep turning and shoot as soon as it reappears.',
   },
   {
     id: 'em-20',
@@ -181,7 +181,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Defeat 100 DG Soldiers.',
     category: 'Standard',
-    tip: 'Ultima Weapon + Auto Reloader shreds waves effortlessly; chain headshots for rapid clear speed.',
+    tip: 'Use Ultima Weapon with Auto Reloader so you can stay on the attack. Aim for heads to get through each wave faster.',
   },
   {
     id: 'em-21',
@@ -190,16 +190,16 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Cait Sith',
     objective: 'Defeat Rosso the Crimson as Cait Sith.',
     category: 'Cait Sith',
-    tip: 'Notoriously tough rematch — bait Rosso combos from mid-range, hop over Ground Waves, and sneak hits during her recovery frames.',
+    tip: 'Stay far enough away for Rosso’s combo to miss. Jump over her Ground Wave and hit her while she’s recovering.',
   },
   {
     id: 'em-22',
     number: 22,
     name: 'Shinra Manor Prime',
     playable: 'Vincent',
-    objective: 'Reach the Goal Point within a tight 2m 40s timer.',
+    objective: 'Reach the Goal Point within 2 minutes and 40 seconds.',
     category: 'Standard',
-    tip: 'Equip an ultra-light WT 30 setup, skip every non-mandatory enemy, and memorize the manor door route.',
+    tip: 'Use a lightweight frame (30 weight) and run past any enemies you don’t have to fight. Learn which doors lead straight through the manor.',
   },
   {
     id: 'em-23',
@@ -217,7 +217,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Acquire the Cardkey and reach the Goal Point.',
     category: 'Standard',
-    tip: 'Detonate the hidden White Memory Capsule with an explosive barrel/mine before exiting to unlock Secret Mission #25 (Missilebreaker Deathmatch)!',
+    tip: 'Before you exit, break the hidden White Capsule with a barrel or mine blast. That unlocks Mission #25, Missilebreaker Deathmatch.',
   },
   {
     id: 'em-25',
@@ -227,7 +227,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     objective: 'Survive 3 simultaneous Dragonflies for 3 minutes.',
     category: 'Secret (White Capsule)',
     unlockNote: 'Unlocked by destroying the White Capsule in Mission #24 (Contra Kalm) with an explosive barrel or mine.',
-    tip: 'One of the hardest missions in the set: stack Guard N Barrel + Cerberus Relief gamma, dash continuously in wide arcs, and time Square rocket deflections.',
+    tip: 'Use Guard N Barrel and Cerberus Relief gamma to reduce damage. Run in wide arcs, and dash to the side just before a rocket reaches you.',
   },
   {
     id: 'em-26',
@@ -236,7 +236,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Cait Sith',
     objective: 'Defeat Azul the Cerulean as Cait Sith.',
     category: 'Cait Sith',
-    tip: 'Use arena explosive barrels and jump clean over Azul Shockwave — never trade head-on with his Heavy Crouch Shot.',
+    tip: 'Lead Azul past the explosive barrels to damage him. Jump over Shockwave and take cover when he crouches to fire.',
   },
   {
     id: 'em-27',
@@ -245,7 +245,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Survive for 5 minutes (Cait Sith drops Limit Breakers).',
     category: 'Standard',
-    tip: 'Stay near Cait Sith drops and chain Galian Beast transformations for repeated full HP heals and boosted Defense.',
+    tip: 'Stay near the Limit Breakers Cait Sith drops. Use them to become Galian Beast, fully restore your HP, and take less damage.',
   },
   {
     id: 'em-28',
@@ -254,7 +254,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Reach the Goal Point within 4 minutes.',
     category: 'Standard',
-    tip: 'Run a lightweight Ultima Weapon build, blast Sweepers from behind or Thundaga past choke points, and keep pushing forward.',
+    tip: 'Keep Ultima Weapon light so you can move fast. Shoot Sweepers from behind or use Thundaga when they block a narrow path, then keep moving.',
   },
   {
     id: 'em-29',
@@ -263,7 +263,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Collect all EX Medals across tricky vertical jumps.',
     category: 'Standard',
-    tip: 'Minimize weapon Weight so double-jumps and air-dashes clear every gap with room to spare.',
+    tip: 'Use a lighter gun so you can move quickly. Double-jump and dash in the air to cross the gaps.',
   },
   {
     id: 'em-30',
@@ -272,7 +272,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Defeat 100 Cactuars.',
     category: 'Standard',
-    tip: 'Extra Mission Cactuars attack aggressively with Kick (200) and Thousand Needles (10x44); sweep clusters with Ultima Weapon and Firaga/Thundaga.',
+    tip: 'These Cactuars attack with Kick (200 damage) and Thousand Needles (10 hits of 44 damage). Use Ultima Weapon against single targets and Firaga or Thundaga when they bunch up.',
   },
   {
     id: 'em-31',
@@ -281,7 +281,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Cait Sith',
     objective: 'Defeat Arch Azul as Cait Sith.',
     category: 'Cait Sith',
-    tip: 'Bait Arch Azul charges cleanly, avoid corners where Horn Attack traps you, and punish every whiffed slam.',
+    tip: 'Stay out of the corners so Horn Attack can’t trap you. Draw out Arch Azul’s charge, dodge aside, and attack just after a missed slam.',
   },
   {
     id: 'em-32',
@@ -290,7 +290,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Defeat all Deepground enemies.',
     category: 'Standard',
-    tip: 'Prioritize DG Snipers and Heavy Armored Soldier B bazookas first, then mop up Sergeants with headshots.',
+    tip: 'Take out the DG Snipers and the Heavy Armored Soldier B bazookas first. Then aim for the Sergeants’ heads.',
   },
   {
     id: 'em-33',
@@ -299,7 +299,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Defeat 100 enemies within 5 minutes.',
     category: 'Standard',
-    tip: 'Use piercing Thundaga or flank Bull Head shields (red-and-white power box) to stay ahead of the 5-minute clock.',
+    tip: 'Use Thundaga through the Bull Heads’ shields, or circle them and shoot the red-and-white power box. Keep moving so you finish inside five minutes.',
   },
   {
     id: 'em-34',
@@ -308,7 +308,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Complete 5 laps (5 minutes per lap).',
     category: 'Standard',
-    tip: 'Keep a WT 30 loadout and clear only obstructing foes so each lap finishes well under the 5-minute cutoff.',
+    tip: 'Use a lightweight frame (30 weight) and fight only the enemies that block your path. You have five minutes to finish each lap.',
   },
   {
     id: 'em-35',
@@ -317,7 +317,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Defeat 100 DG Elites.',
     category: 'Standard',
-    tip: 'Pair Manasoul + Materia Floater gamma + Thundaga (or melee guard-breaks) to punch straight through shielded DG Elites.',
+    tip: 'Use Manasoul and Materia Floater gamma on a Thunder weapon to keep casting Thundaga through DG Elite shields. You can also get close and break their guard with melee.',
   },
   {
     id: 'em-36',
@@ -326,7 +326,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Defeat a squad of Black Widows.',
     category: 'Boss Rematch',
-    tip: 'Focus down one Black Widow at a time with boosted Thundaga (1,000+ dmg) while jumping overlapping sweeping beams.',
+    tip: 'Jump over the sweeping beams. Pick one Black Widow at a time and hit it with boosted Thundaga for over 1,000 damage per cast.',
   },
   {
     id: 'em-37',
@@ -335,7 +335,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Collect 100 EX Medals.',
     category: 'Standard',
-    tip: 'Spot and detonate the White Memory Capsule with an explosive barrel/mine to unlock Secret Mission #38 (Go with the Flow)!',
+    tip: 'Break the White Capsule with a nearby barrel or mine blast to unlock Mission #38, Go with the Flow.',
   },
   {
     id: 'em-38',
@@ -345,7 +345,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     objective: 'Defeat 30 enemies within 5 minutes.',
     category: 'Secret (White Capsule)',
     unlockNote: 'Unlocked by destroying the White Capsule in Mission #37 (Gatling Shower) with an explosive barrel or mine.',
-    tip: 'Use Ultima Weapon + Master N Barrel for fast, accurate kills without losing rhythm on moving hazards.',
+    tip: 'Pair Ultima Weapon with Master N Barrel for quick, accurate shots. Keep moving between targets to stay clear of hazards.',
   },
   {
     id: 'em-39',
@@ -354,7 +354,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Defeat Nero and Weiss simultaneously.',
     category: 'Boss Rematch',
-    tip: 'Keep wide distance, sidestep + Square dash constantly, and blast both brothers with Thundaga (3x Cerberus dmg on Weiss and clears Nero clones).',
+    tip: 'Give both brothers room and dodge to the side. Thundaga clears Nero’s clones and does about three times the damage of Cerberus against Weiss.',
   },
   {
     id: 'em-40',
@@ -363,7 +363,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Defeat all Deepground waves.',
     category: 'Standard',
-    tip: 'Bring Ultima Weapon (Auto Reloader) plus a secondary Manasoul + Thundaga weapon to handle mixed heavy and shielded waves.',
+    tip: 'Use Ultima Weapon with Auto Reloader on the heavy troops. When shielded enemies come in, switch to a second gun with Manasoul and Thundaga.',
   },
   {
     id: 'em-41',
@@ -372,7 +372,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Kill the bullet-immune Dual Horn using explosive barrels.',
     category: 'Standard',
-    tip: 'Do not waste bullets on the Dual Horn directly — kite it beside each barrel cluster and detonate right as it charges past.',
+    tip: 'Bullets cannot hurt this Dual Horn. Lure it toward the barrels, then shoot them just as it charges past.',
   },
   {
     id: 'em-42',
@@ -381,7 +381,7 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Vincent',
     objective: 'Defeat 100 Dual Horns.',
     category: 'Standard',
-    tip: 'Brutal endurance test: bring Ultima Weapon + Nova L Barrel + Auto Reloader, target bellies, and bring a secondary Manasoul + Thundaga gun.',
+    tip: 'Equip Ultima Weapon with Nova L Barrel and Auto Reloader, then aim for the Dual Horns’ bellies. Bring a second gun with Manasoul and Thundaga for groups.',
   },
   {
     id: 'em-43',
@@ -390,35 +390,35 @@ export const EXTRA_MISSIONS: ExtraMissionEntry[] = [
     playable: 'Cait Sith',
     objective: 'Defeat [[SPOILER:Ch. 11 Final Boss|Weiss Empowered]] as Cait Sith.',
     category: 'Cait Sith',
-    tip: 'Notoriously tough finale Cait Sith duel — stay strictly outside Slash Combo range, jump Ground Waves, and wait for safe counter openings.',
+    tip: 'Stay well outside Slash Combo range and jump over the Ground Waves. Move in for a hit only after the boss finishes an attack.',
   },
   {
     id: 'em-44',
     number: 44,
     name: 'Deepground',
     playable: 'Vincent',
-    objective: 'Defeat the Tsviets Quartet (Azul, Rosso, Nero, and Weiss).',
+    objective: 'Defeat all four Tsviets: Azul, Rosso, Nero, and Weiss.',
     category: 'Boss Rematch',
-    tip: 'Ultimate Tsviet boss rush: bring Ultima Weapon + Auto Reloader, a Manasoul + Materia Floater gamma + Thundaga gun, and Cerberus Relief gamma.',
+    tip: 'Bring Ultima Weapon with Auto Reloader for gunfire and another gun with Manasoul, Materia Floater gamma, and Thunder for Thundaga. Equip Cerberus Relief gamma for extra defense.',
   },
   {
     id: 'em-45',
     number: 45,
     name: 'Stronghold Impervious',
     playable: 'Vincent',
-    objective: 'Conquer the massive stronghold gauntlet ending with [[SPOILER:Vincent\'s awakened final form|Chaos]].',
+    objective: 'Fight through the stronghold and finish as [[SPOILER:Vincent\'s awakened final form|Chaos]].',
     category: 'Boss Rematch',
-    tip: 'Bring your best Ex-Hard loadout AND locate the hidden White Memory Capsule (destroy with barrel/mine) to unlock the 46th and final Secret Mission!',
+    tip: 'Bring the gear you used on Ex-Hard. Before you finish, break the hidden White Capsule with a barrel or mine blast to unlock Mission #46.',
   },
   {
     id: 'em-46',
     number: 46,
     name: 'An Invitation to Illusion',
     playable: 'Vincent',
-    objective: 'Collect all EX Medals amid illusionary red lasers within 2 minutes.',
+    objective: 'Collect all EX Medals within two minutes while avoiding the real red lasers.',
     category: 'Secret (White Capsule)',
     unlockNote: 'Unlocked by destroying the White Capsule in Mission #45 (Stronghold Impervious) with an explosive barrel or mine.',
-    tip: 'Final Extra Mission (46/46): equip a WT 30 frame, learn which red laser grids are real vs illusionary, and double-jump cleanly under the 2-minute limit.',
+    tip: 'Use a lightweight frame (30 weight). Learn which red lasers are real, then use double jumps to get around them without running out of time.',
   },
 ];
 
@@ -435,12 +435,12 @@ export const EX_HARD_CARRYOVER: {
   {
     element: 'Gil Balance',
     carriesOver: true,
-    detail: 'Full Gil reserve transfers intact — fund Ultima Weapon or Ex-Hard Limit Breakers (12,000 Gil) immediately.',
+    detail: 'All of your Gil carries over — use it right away for the Ultima Weapon or Ex-Hard Limit Breakers (12,000 Gil).',
   },
   {
     element: 'Memory Capsules',
     carriesOver: true,
-    detail: 'Stored in a shared database across playthroughs; once shot, a Memory Capsule is permanently logged.',
+    detail: 'Saved across every playthrough; once you shoot a Memory Capsule, you keep it permanently.',
   },
   {
     element: 'EXP & Character Level',
@@ -460,11 +460,124 @@ export const EX_HARD_CARRYOVER: {
 ];
 
 export const EX_HARD_CHANGES: string[] = [
-  'Menu time NEVER pauses (same as Hard Mode) — pre-configure all 3 weapon slots before entering tough firefights.',
-  'Higher enemy stats, increased enemy counts, and altered explosive barrel placements across Chapters 1-12.',
-  'Many free Normal/Hard map pickups are removed (e.g., Ch. 1 Fire Materia, Griffon, Cerberus Relief, Short/Long Barrels; Ch. 3 Hydra and Materia Floater).',
-  'Increased Stage Mission quotas: Ch. 1 Save the Abducted Girl! (15s timer -> 30 kills), Ch. 3 Hidden Snipers (15 NA / 13 Int’l -> 26), and Ch. 5 Eliminate the Sahagin! (33 NA / 45 Int’l -> 65).',
-  'Silver Moogle Dolls (5,000 Gil sell value) are added to enemy drops, and Limit Breakers become purchasable in Jukebox shops for 12,000 Gil.',
-  'The Model Gun -> Ultima Weapon upgrade chain unlocks right away in Chapter 1 instead of waiting until Chapter 8 Part 2.',
-  'Unlocks automatically by beating the main story once on Normal or Hard (alongside all 46 Extra Missions in NA/PAL/JP Int\'l).',
+  'As on Hard, time keeps running when the menu is open. Set up your three guns before you enter a fight.',
+  'There are more enemies, they hit harder, and some explosive barrels move to new spots across Chapters 1–12.',
+  'Some free gear is gone. Bring your own Fire Materia, Griffon, Cerberus Relief, and Short and Long Barrels to Kalm, and your own Hydra and Materia Floater to Edge.',
+  'Save the Abducted Girl! now requires 30 kills instead of waiting for the door to open. Hidden Snipers has 26 targets, and Eliminate the Sahagin! has 65.',
+  'Some enemies drop Silver Moogle Dolls that sell for 5,000 Gil. Jukeboxes now sell Limit Breakers for 12,000 Gil.',
+  'If you kept the Model Gun, you can upgrade it in Chapter 1 instead of waiting until Chapter 8, Part 2.',
+  'Finish the story on Normal or Hard to unlock Ex-Hard and the first Extra Mission on NA, PAL, and JP International.',
+];
+
+export interface ExHardChapterNote {
+  id: string;
+  chapter: string;
+  notes: string[];
+}
+
+export const EX_HARD_CHAPTER_NOTES: ExHardChapterNote[] = [
+  {
+    id: 'exhard-ch1',
+    chapter: 'Ch. 1: Sea of Flames',
+    notes: [
+      'Free Normal/Hard map gear (Fire Materia, Sniper Scope, Short/Long Barrels, Griffon, and Cerberus Relief) is removed — bring your upgraded guns, scope, and Materia from your clear file.',
+      'Model Gun upgrades (Silver → Gold → Ultima Weapon) unlock right away at the first Kalm Jukebox if you carried the Model Gun over.',
+      'Fountain container rescue (Save the Abducted Girl!): instead of a 15-second timer, Ex-Hard starts a 30-kill counter automatically. Grab the Phoenix Down behind the fountain, hold cover in the recess beside the tank, and watch every upstairs window.',
+      'In the WRO split lanes, the soldier who normally drops Cerberus Relief drops a Silver Moogle Doll (5,000 Gil sell value) instead.',
+    ],
+  },
+  {
+    id: 'exhard-ch2',
+    chapter: 'Ch. 2: Showdown in the Wastes',
+    notes: [
+      'The Guard Hound in the Crimson Hound fight no longer drops Thunder Materia — equip Thunder from your clear file before starting.',
+      'Use all four Mako Points for 100% Mako. Start the rooftop fight with enough MP to cast on the group running toward the ramp.',
+    ],
+  },
+  {
+    id: 'exhard-ch3',
+    chapter: 'Ch. 3: Silent Edge',
+    notes: [
+      'The free Hydra Rifle behind the bar and the free Materia Floater along the rooftop escort path are removed (the Floater case holds 1 Gil).',
+      'Hidden Snipers has 26 targets. Look for Silver Moogle Dolls on the hound near G-9 and the street squad past the drop.',
+      'After grabbing (or skipping) the Model Gun at J-11, go back upstairs to the terrace and snipe 5 new rooftop snipers: one straight ahead, one slightly right, one near the center, one far right, and one across the plaza on your right (13/26 before opening the north gate).',
+      'After clearing the street squad and the two alley snipers (15/26), backtrack to the main plaza for 2 newly spawned snipers — one by the south white billboard and one on the northwest building above the west lane (17/26).',
+      'Permanent Cutoff: Confirm 19/26 snipers BEFORE dropping past the raised backstreet barricade (the passages behind you seal permanently). Reach 24/26 by the rusty bridge area, then take the final 2 outside the warehouse before entering the boss room.',
+    ],
+  },
+  {
+    id: 'exhard-ch4',
+    chapter: 'Ch. 4: Headquarters Under Siege',
+    notes: [
+      '5F adds a white barrier and extra reinforcements outside the west Command Center corridor before the timed dash.',
+    ],
+  },
+  {
+    id: 'exhard-ch5',
+    chapter: 'Ch. 5: Manor of Despair',
+    notes: [
+      'Eliminate the Sahagin! quota jumps to 65 (from 33 NA Normal). Check the upper walkway at H-10 for a Silver Moogle Doll.',
+      'In the second sewer at G-11, clear the opening 6 Sahagin, then a wave of 4 and three waves of 5 — hold the lane near the G-9 rifle ammo.',
+      'The Blizzard Materia side branch holds 5,000 Gil instead. At the E-14 grate, two spitting Sahagin spawn and a survivor flees if wounded, so kill both quickly.',
+      'During the freight-lift bridge ambush, watch for extra soldiers dropping from overhead between the side-wall waves. In the manor basement coffin room, the SOLDIER Trooper drops a Silver Moogle Doll.',
+    ],
+  },
+  {
+    id: 'exhard-ch6',
+    chapter: 'Ch. 6: Deepground Strikes Back',
+    notes: [
+      'The opening canyon adds a fourth Sweeper.',
+      'Ex-Hard Exclusive Pickup — Manaheart Option: Just beyond the pool and Epiolnis birds, at the overhang with a hound on top, a red Dual Horn charges out behind two hounds. Lure earlier hounds forward and cast Fire or Thunder as it arrives to keep your Kill Chain going, aim low at its belly (or its back from the side recess), and kill it before it flees! Upgrade Manaheart → Manamind (36,000 Gil) → Manasoul (98,000 Gil) for passive MP recovery.',
+    ],
+  },
+  {
+    id: 'exhard-ch8-1',
+    chapter: 'Ch. 8, Part 1: Midgar Assault',
+    notes: [
+      'An extra gate squad with a Cardkey spawns before the first four waiting WRO soldiers, and a 10,000 Gil case appears in the side yard past the Trainyard crates.',
+      'Before triggering the 9-WRO rescue yard, pre-snipe the rocket soldier’s feet beneath the railcar and clear the water-tower turret gunners from the doorway — skipping this on Ex-Hard causes almost instant WRO deaths.',
+    ],
+  },
+  {
+    id: 'exhard-ch8-2',
+    chapter: 'Ch. 8, Part 2: Fight for the Central Complex',
+    notes: [
+      'An extra Black Widow spawns outside the loading shed gate.',
+      'DG Commanders near the mid-tower turret duct and the generator-room balconies throw rolling floor mines — stay clear of floor ducts and watch the upper railings.',
+    ],
+  },
+  {
+    id: 'exhard-ch9',
+    chapter: 'Ch. 9: An Empire in Ruins',
+    notes: [
+      'Scope the upper corner of the Shinra Building lobby from the entry doorway before running inside.',
+      'Aim for the full 99-point Surveillance Mines total across both elevator descents to secure the Stage Mission S-Rank.',
+    ],
+  },
+  {
+    id: 'exhard-ch10',
+    chapter: "Ch. 10: Shinra's Dark Secret",
+    notes: [
+      'The ambush in the 10,000 Gil decoy-case room near the river drops a Silver Moogle Doll.',
+      'Defeat 100 Enemies! can bring in about 80,000 Gil in 15–20 minutes on this difficulty. In the last wave, three Elites drop 8,000 Gil each and the last drops a Gold Moogle Doll that sells for 35,000 Gil. Your total depends on which other drops you pick up.',
+    ],
+  },
+  {
+    id: 'exhard-ch11',
+    chapter: 'Ch. 11: Beginnings',
+    notes: [
+      'In the Central Pillar room, clear the close Red Saucers right away from cover at the entry pillar.',
+      'In Defeat the Gargoyles #3, several of the 9 marked targets are armored platform guards rather than flying Gargoyles.',
+      'Mounting the Gatling Room turret triggers a 3-wave ambush (armored soldiers → Gargoyles → bugs, with a fresh Cardkey between waves) for extra Targets and Chains.',
+      'Use fewer than 14 items to be safe when aiming for an S in the Items Used category.',
+    ],
+  },
+  {
+    id: 'exhard-ch12',
+    chapter: 'Ch. 12: Omega and Chaos / A Finale Chaotic',
+    notes: [
+      'Part 1 has no Mako Points. Start with a full MP bar and use cheap spells if you want an S in Magic Cast.',
+      'In Part 2, the target for an S in Damage Sustained is under 50. Limit Breakers count toward the Items Used score.',
+    ],
+  },
 ];

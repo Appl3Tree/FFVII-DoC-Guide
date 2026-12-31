@@ -25,7 +25,7 @@ export const G_REPORTS: GReportEntry[] = [
     chapterLabel: "Ch. 10: Shinra's Dark Secret",
     coordinates: 'Coord N-10 (Deepground Ruins)',
     exactLocation:
-      'After riding the rail cart and defeating the trooper who drops a Cardkey, navigate to map coordinates N-10. Look on the shingles beneath the flight of metal stairs behind a protruding metal sheet hanging from a catwalk.',
+      'After riding the rail cart and defeating the trooper who drops a Cardkey, head to map coordinates N-10. Look on the shingles under the metal stairs, behind the metal sheet hanging from the catwalk.',
     requirement:
       'Required (2 of 3) in a single playthrough to unlock the post-credits Secret Ending and spawn Memory Capsule #82 on replay.',
   },
@@ -106,72 +106,72 @@ export const S_RANK_METRICS: SRankMetricEntry[] = [
   {
     id: 'srank-targets',
     category: 'Targets Destroyed',
-    rule: 'Total enemies and destructible targets eliminated during the chapter.',
+    rule: 'Total enemies and breakable targets destroyed during the chapter.',
     ch1Benchmark: '> 162',
-    tip: 'Clear every optional spawn wave and Stage Mission ambush before crossing room exit triggers.',
+    tip: 'Clear optional waves and Stage Mission ambushes before walking into the next room.',
   },
   {
     id: 'srank-accuracy',
     category: 'Accuracy Rate',
-    rule: 'Percentage of fired bullets that connect with valid targets.',
+    rule: 'Percentage of your fired shots that hit a target.',
     ch1Benchmark: '> 75%',
-    tip: 'Favor Cerberus or Hydra over full-auto Griffon spray; pair with Master N Barrel or Adjuster pendants.',
+    tip: 'Use Cerberus or Hydra instead of spraying with Griffon, and add Master N Barrel or Adjuster pendants for tighter aim.',
   },
   {
     id: 'srank-damage',
     category: 'Damage Sustained',
-    rule: 'Total HP lost across the entire stage (lower is better).',
+    rule: 'Total HP you lose across the chapter (lower is better).',
     ch1Benchmark: '< 950',
-    tip: 'Equip Guard N Barrel + Cerberus Relief gamma in Ex-Hard and strafe-dash telegraphed missiles and beams.',
+    tip: 'On Ex-Hard, pair Guard N Barrel with Cerberus Relief gamma, and dash sideways out of missiles and beams.',
   },
   {
     id: 'srank-crits',
     category: 'Critical Hits',
-    rule: 'Orange-number weak-point and headshot hits landed.',
+    rule: 'Weak-point hits and headshots (shown in orange numbers).',
     ch1Benchmark: '> 140',
-    tip: 'Aim at enemy heads, Sweeper white rear fuel tanks, Bull Head power boxes, and Heavy Sword nose cones.',
+    tip: 'Aim for heads, Sweeper white rear fuel tanks, Bull Head power boxes, and sword heavies’ nose cones.',
   },
   {
     id: 'srank-chains',
     category: 'Kill Chains',
-    rule: 'Count of rapid consecutive eliminations initiated — breakable barrels and wooden boxes count!',
+    rule: 'Kills chained together quickly — breaking crates and barrels keeps a chain alive.',
     ch1Benchmark: '> 140',
-    tip: 'Bridge gaps between enemy groups by shooting crates and barrels to preserve and rack up high Kill Chains.',
+    tip: 'Shoot wooden crates and barrels between enemy groups to keep your chain going.',
   },
   {
     id: 'srank-items',
     category: 'Items Used',
-    rule: 'Total consumable items used during the stage (lower is better).',
+    rule: 'Consumable items used during the chapter (lower is better).',
     ch1Benchmark: '< 6',
-    tip: 'Rely on level-up heals, Mako Points, and Manasoul passive MP regen instead of burning Potions and Ethers.',
+    tip: 'Use Mako Points and Manasoul MP recovery instead of burning Ethers, and save stronger heals so you use fewer items.',
   },
   {
     id: 'srank-magic',
     category: 'Magic Cast',
-    rule: 'Total Materia spells cast over the course of the stage.',
+    rule: 'Total Materia spells cast during the chapter (Limit Breaks in JP 2006).',
     ch1Benchmark: '> 8',
-    tip: 'Stand beside a full Mako Point and fire spare Fire or Thunder spells to hit the S-Rank cast quota risk-free.',
+    tip: 'Stand next to an unused Mako Point and fire off extra low-cost spells to hit your count safely.',
   },
   {
     id: 'srank-mako',
     category: 'Mako Collected',
-    rule: 'Percentage of Mako Points activated in the stage.',
+    rule: 'Share of the chapter’s Mako Points you used.',
     ch1Benchmark: '> 90%',
-    tip: 'Touch every Mako Point along your route even when MP is full — casting one quick spell lets you absorb it cleanly.',
+    tip: 'Touch every Mako Point along the way. If your MP bar is full, cast one spell so you can absorb it.',
   },
   {
     id: 'srank-kos',
     category: 'Times KO\'d',
-    rule: 'Total deaths or checkpoint restarts incurred.',
+    rule: 'How many times you see the Game Over screen.',
     ch1Benchmark: '0',
-    tip: 'Keep a Phoenix Down on hand as emergency insurance for late-game Meteor or Shadow Orb spikes.',
+    tip: 'Keep a Phoenix Down active for heavy late-game attacks like Shadow Orbs and Meteor.',
   },
   {
     id: 'srank-time',
     category: 'Time',
-    rule: 'Total clear time for the chapter (thresholds vary by stage).',
+    rule: 'How long you took to finish the chapter.',
     ch1Benchmark: '< 20:00',
-    tip: 'Remember that menu time NEVER pauses in Hard and Ex-Hard Mode — pre-build all 3 weapon slots before starting.',
+    tip: 'On Hard and Ex-Hard, the clock keeps running in the menu. Set up all three guns before you start.',
   },
 ];
 
@@ -286,7 +286,7 @@ export const EX_HARD_S_RANKS: Record<ScoredStageKey, StageSRankThreshold> = {
     mako: '>90%',
     kos: '0',
     time: '<45:00',
-    normalHardNote: 'Normal/Hard has fewer Sahagin (33 NA / 45 Int’l vs 65 Ex-Hard), lowering Targets/Crits/Chains.',
+    normalHardNote: 'Normal/Hard has fewer Sahagin (33 NA Normal vs. 65 Ex-Hard), which lowers Targets, Crits, and Kill Chains.',
   },
   '6': {
     stage: '6',
@@ -359,7 +359,7 @@ export const EX_HARD_S_RANKS: Record<ScoredStageKey, StageSRankThreshold> = {
     mako: '>90%',
     kos: '0',
     time: '<66:40',
-    normalHardNote: 'Normal/Hard lowers Targets (>200), Crits (>60), and Chains (>150); 66:40 = 1:06:40.',
+    normalHardNote: 'On Normal and Hard, aim for >200 Targets, >60 Critical Hits, and >150 Kill Chains. The time of 66:40 is 1 hour, 6 minutes, and 40 seconds.',
   },
   '11': {
     stage: '11',
@@ -374,7 +374,7 @@ export const EX_HARD_S_RANKS: Record<ScoredStageKey, StageSRankThreshold> = {
     mako: '>90%',
     kos: '0',
     time: '<53:20',
-    normalHardNote: 'BradyGames Ex-Hard table prints <17 Items (A: 18-26), while GoeTeeks lists <14 (A: 15-22); stay <=14 to clear both.',
+    normalHardNote: 'On Ex-Hard, use fewer than 14 items to be safe when going for an S in this category.',
   },
   '12-1': {
     stage: '12-1',
@@ -419,15 +419,6 @@ export const CUMULATIVE_S_RANK_SUMMARY = {
     'Targets >1280 | Accuracy >67% | Damage <65,560 | Crits >725 | Chains >790 | Items <96 | Magic >103 | Mako >91% | KOs 0 | Time <6:31:20',
 };
 
-export function exHardRankStep(stage: ScoredStageKey): string {
-  const r = EX_HARD_S_RANKS[stage];
-  const base =
-    `S-Rank Thresholds (Ex-Hard — ${r.stageLabel}): Targets ${r.targets} | Accuracy ${r.accuracy} | ` +
-    `Damage ${r.damage} | Crits ${r.crits} | Chains ${r.chains} | Items ${r.items} | ` +
-    `Magic ${r.magic} | Mako ${r.mako} | KOs ${r.kos} | Time ${r.time}.`;
-  return r.normalHardNote ? `${base} (${r.normalHardNote})` : base;
-}
-
 export const EXTRA_CAPSULE_COLORS: {
   color: string;
   destroyMethod: string;
@@ -435,7 +426,7 @@ export const EXTRA_CAPSULE_COLORS: {
 }[] = [
   {
     color: 'Red Capsule',
-    destroyMethod: 'Destroy with Melee attacks (Square combos)',
+    destroyMethod: 'Hit it with a melee attack.',
     unlocks: 'Art Gallery illustrations (concept art & promotional pieces)',
   },
   {

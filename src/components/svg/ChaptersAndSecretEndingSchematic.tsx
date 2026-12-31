@@ -22,10 +22,10 @@ export function ChaptersAndSecretEndingSchematic({
     accent: string;
   }[] = [
     { id: 'ch1', stopId: 'wt-ch01-kalm', title: 'Ch. 1–2 · Kalm & Wastes', sub: '11 Capsules · Dragonfly · Hound', badge: 'Thunder Materia (Ch. 2)', x: 18, y: 48, w: 222, accent: 'var(--accent-crimson)' },
-    { id: 'ch3', stopId: 'wt-ch03-silent-edge', title: 'Ch. 3–4 · Edge & WRO', sub: '11 Capsules · Shelke · Azul', badge: 'MODEL GUN (CH. 3)!', x: 256, y: 48, w: 222, accent: 'var(--accent-brass)' },
+    { id: 'ch3', stopId: 'wt-ch03-edge', title: 'Ch. 3–4 · Edge & WRO', sub: '11 Capsules · Shelke · Azul', badge: 'MODEL GUN (CH. 3)!', x: 256, y: 48, w: 222, accent: 'var(--accent-brass)' },
     { id: 'ch5', stopId: 'wt-ch05-shinra-manor', title: 'Ch. 5–6 · Manor & Pass', sub: '18 Capsules · Cait Sith Stealth', badge: 'Omega Reports #1–4', x: 494, y: 48, w: 222, accent: 'var(--accent-mako)' },
     { id: 'ch7', stopId: 'wt-ch07-shera', title: 'Ch. 7 · The Shera', sub: '0 Capsules · Briefing Hub', badge: '1/10th Ammo Stock-Up!', x: 732, y: 48, w: 210, accent: 'var(--accent-proto)' },
-    { id: 'ch8', stopId: 'wt-ch08-1-train-graveyard', title: 'Ch. 8 · Midgar Complex', sub: '14 Capsules · Adjusters · Rosso', badge: 'G-REPORT #01 (40s Gate)', x: 18, y: 174, w: 294, accent: 'var(--accent-crimson)' },
+    { id: 'ch8', stopId: 'wt-ch08-1-train-graveyard', title: 'Ch. 8 · Midgar Complex', sub: '14 Capsules · Adjusters · Rosso', badge: 'G-REPORT #01 (40-Hit Gate)', x: 18, y: 174, w: 294, accent: 'var(--accent-crimson)' },
     { id: 'ch10', stopId: 'wt-ch09-shinra-building', title: 'Ch. 9–11 · Shinra & Reactor 0', sub: '26 Capsules · Arch Azul · Nero', badge: 'G-REPORTS #02 (N10) & #03 (C6)', x: 334, y: 174, w: 300, accent: 'var(--accent-brass)' },
     { id: 'ch12', stopId: 'wt-ch12-1-crystal-feelers', title: 'Ch. 12 · Omega & Finale', sub: ch12Sub, badge: secretLabel, x: 656, y: 174, w: 286, accent: 'var(--accent-proto)' },
   ];
@@ -35,7 +35,7 @@ export function ChaptersAndSecretEndingSchematic({
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson)]">
-            Verified 12-Chapter &amp; Secret Ending Roadmap
+            12-Chapter Story &amp; Secret Ending Roadmap
           </p>
           <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
             Ch. 3 Model Gun → 3 G-Reports → 82 Memory Capsules &amp; Secret Ending

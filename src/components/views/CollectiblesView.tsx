@@ -65,16 +65,16 @@ export function CollectiblesView({
     <div className="space-y-5">
       <div className="doc-card rounded-2xl p-5">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-crimson)]">
-          Secret Ending, Event Viewer &amp; S-Rank Mastery
+          Hidden Pickups &amp; Chapter Scores
         </p>
         <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-          3 G-Reports, 82 Memory Capsules, 10 S-Rank Metrics &amp; 8 Omega Reports
+          Reports, Memory Capsules &amp; S-Ranks
         </h1>
         <div className="mt-3 flex flex-wrap gap-2">
           {[
             { id: 'g-reports', label: `3 G-Reports (${G_REPORTS.filter((g) => checked[g.id]).length}/3)` },
             { id: 'capsules', label: '82 Memory Capsules & 4 Colors' },
-            { id: 's-rank', label: '10 S-Rank Evaluation Metrics' },
+            { id: 's-rank', label: 'S-Rank Scores' },
             { id: 'omega-reports', label: `8 Omega Reports (${OMEGA_REPORTS.filter((o) => checked[o.id]).length}/8)` },
           ].map((tab) => (
             <button
@@ -102,8 +102,8 @@ export function CollectiblesView({
             <SpoilerText
               text="Secret Ending featuring [[SPOILER:the mysterious G-Report figure|Genesis Rhapsodos]]"
               spoilerSafe={spoilerSafe}
-            />{' '}
-            AND spawn <strong>Memory Capsule #82</strong> in Chapter 12 on your next clear!
+            />. Then replay the Advent Chaos checkpoint in Chapter 12, Part 1 to find{' '}
+            <strong>Memory Capsule #82</strong>.
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {G_REPORTS.map((gr) => (
@@ -143,10 +143,10 @@ export function CollectiblesView({
                 Main Story: 82 Memory Capsules (Event Viewer)
               </h2>
               <p className="mt-1 text-[var(--ink-secondary)]">
-                Stored in a shared database across playthroughs — once shot, never lost! Chapter 7 (
-                <em>The Shera</em>) has <strong>0</strong> capsules; Capsule #82 in Chapter 12-1
-                unlocks only after beating the game with all 3 G-Reports. Every individual sightline
-                also appears inline in the Walkthrough tab at the exact moment of play.
+                Memory Capsules stay saved across every playthrough — once you shoot one, you never
+                lose it. Chapter 7 (<em>The Shera</em>) has <strong>0</strong> capsules, and Capsule
+                #82 in Chapter 12-1 appears only after beating the game with all 3 G-Reports. Every
+                aim spot also appears right where you need it in the Walkthrough tab.
               </p>
               <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {CHAPTER_META.map((ch) => (
@@ -194,8 +194,8 @@ export function CollectiblesView({
               All 82 Individual Memory Capsule Aim Spots (Collection Order)
             </h2>
             <p className="mt-1 text-[var(--ink-secondary)]">
-              Numbered sequentially along the story route (cross-checked against YuGiOhFm2002 #48182,
-              sephirosuy #41417, vinheim #60702, and BradyGames). Expand any chapter below.
+              Listed in the exact order you can shoot them during the story. Expand any chapter
+              below to view every aim spot.
             </p>
             <div className="mt-3 space-y-2">
               {CAPSULE_CHAPTER_GROUPS.map((grp) => {
@@ -253,13 +253,12 @@ export function CollectiblesView({
 
           <div className="doc-card rounded-2xl p-5 text-xs">
             <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-              All 13 Scored Stages — Exact Ex-Hard S-Rank Threshold Matrix
+              All 13 Scored Stages — Ex-Hard S-Rank Threshold Table
             </h2>
             <p className="mt-1 text-[var(--ink-secondary)]">
-              Verified against GoeTeeks #44992 and the BradyGames Official Strategy Guide. Ch. 7 (
-              <em>The Shera</em>) has no score screen. Every stage requires <strong>0 KOs</strong>.
-              Normal/Hard lowers Targets, Crits, and Killchains on several stages (noted inline per
-              walkthrough stop).
+              Chapter 7 (<em>The Shera</em>) has no score screen. Every stage’s target for the{' '}
+              <strong>Times KO’d</strong> category is 0. These are the goals for earning an S in
+              each category; you can earn an overall S without getting an S in every category.
             </p>
             <div className="mt-3 overflow-x-auto">
               <table className="w-full min-w-[760px] border-collapse text-left font-mono text-[11px]">
@@ -267,7 +266,7 @@ export function CollectiblesView({
                   <tr className="border-b border-[var(--border-strong)] text-[var(--accent-brass)]">
                     <th className="py-2 pr-3">Stage</th>
                     <th className="px-2 py-2">Targets</th>
-                    <th className="px-2 py-2">Acc</th>
+                    <th className="px-2 py-2">Accuracy</th>
                     <th className="px-2 py-2">Damage</th>
                     <th className="px-2 py-2">Crits</th>
                     <th className="px-2 py-2">Chains</th>
@@ -298,6 +297,21 @@ export function CollectiblesView({
                 </tbody>
               </table>
             </div>
+            <details className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-3">
+              <summary className="cursor-pointer font-mono text-xs font-bold text-[var(--accent-crimson)]">
+                Normal / Hard Differences &amp; Stage Notes
+              </summary>
+              <ul className="mt-2 space-y-1.5 border-t border-[var(--border-subtle)] pt-2 text-[var(--ink-secondary)]">
+                {EX_HARD_S_RANK_LIST.map((row) =>
+                  row.normalHardNote ? (
+                    <li key={row.stage}>
+                      <strong className="text-[var(--ink-primary)]">{row.stageLabel}:</strong>{' '}
+                      {row.normalHardNote}
+                    </li>
+                  ) : null,
+                )}
+              </ul>
+            </details>
             <div className="mt-3 space-y-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-3 font-mono text-[11px] text-[var(--ink-secondary)]">
               <p>
                 <strong className="text-[var(--ink-primary)]">Cumulative S (Ex-Hard):</strong>{' '}

@@ -126,10 +126,10 @@ const MILESTONE_TRACKABLES: TrackableItem[] = [
   { id: 'ms-adjuster-trio', label: 'Collect S, M & L Adjuster Pendants', category: 'milestone', chapterId: 'ch8', missable: true },
   { id: 'ms-manasoul', label: 'Forge the Manasoul Option (Passive MP Regen)', category: 'milestone', chapterId: 'ch6', editionOnly: 'na-pal-intl' },
   { id: 'ms-all-46-extra-missions', label: 'Clear All 46 Extra Missions (Incl. 5 Secrets)', category: 'milestone', editionOnly: 'na-pal-intl' },
-  { id: 'ms-all-12-s-rank', label: 'S-Rank All 12 Story Chapters', category: 'milestone' },
-  { id: 'ms-ra-base-set', label: 'RetroAchievements Base Set #2713 Mastery (173 / 1,032 pts)', category: 'milestone', editionOnly: 'na-pal-intl' },
-  { id: 'ms-ra-ex-hard-bosses', label: 'Ex-Hard Boss Challenge Suite (RetroAchievements)', category: 'milestone', editionOnly: 'na-pal-intl' },
-  { id: 'ms-ra-lv1-hard-s-rank', label: 'RetroAchievements Subset #8289 — Lv1 Hard S Rank (11 / 275 pts)', category: 'milestone', editionOnly: 'na-pal-intl' },
+  { id: 'ms-all-12-s-rank', label: 'Earn S in Every Category Across 13 Story Stages', category: 'milestone' },
+  { id: 'ms-ra-base-set', label: 'RetroAchievements Base Mastery (173 / 1,032 pts)', category: 'milestone', editionOnly: 'na-pal-intl' },
+  { id: 'ms-ra-ex-hard-bosses', label: 'Ex-Hard Boss Challenges (RetroAchievements)', category: 'milestone', editionOnly: 'na-pal-intl' },
+  { id: 'ms-ra-lv1-hard-s-rank', label: 'RetroAchievements Bonus — Level 1 Hard S-Rank (11 / 275 pts)', category: 'milestone', editionOnly: 'na-pal-intl' },
 ];
 
 export const TRACKABLE_ITEMS: TrackableItem[] = [
