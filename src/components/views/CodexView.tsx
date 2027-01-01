@@ -114,15 +114,26 @@ export function CodexView({ spoilerSafe, focusRequest, onClearFocus }: CodexView
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               section === 'bestiary'
-                ? 'Search Dragonfly, Shelke, Arch Azul, Rosso, Nero, Cactuar…'
+                ? 'Search Dragonfly, Beast Soldier, Red Saucer, Twin Sentry, Chopper, Cactuar…'
                 : 'Search Limit Breaker, Auto Reloader, Manasoul, Shera Ammo…'
             }
             aria-label="Filter Bestiary or Jukebox"
-            className="doc-input flex-1 rounded-xl px-3 py-2 text-xs"
+            className="doc-input min-w-[220px] flex-1 rounded-xl px-3 py-2 text-xs"
           />
           {section === 'bestiary' && (
-            <div className="flex flex-wrap gap-1.5">
-              {['all', 'Story Boss', 'Deepground Enemy', 'Rare / Extra Mission'].map((cat) => (
+            <div
+              role="group"
+              aria-label="Filter bestiary by category"
+              className="flex flex-wrap gap-1.5"
+            >
+              {[
+                'all',
+                'Story Boss',
+                'Deepground Troops',
+                'Turrets & Security',
+                'Mechs & Aircraft',
+                'Wildlife & Mutants',
+              ].map((cat) => (
                 <button
                   key={cat}
                   type="button"
@@ -144,11 +155,20 @@ export function CodexView({ spoilerSafe, focusRequest, onClearFocus }: CodexView
 
       {section === 'bestiary' ? (
         <div className="grid gap-3 md:grid-cols-2">
-          <p className="doc-card rounded-2xl p-4 text-xs text-[var(--ink-secondary)] md:col-span-2">
-            <strong className="text-[var(--ink-primary)]">Enemy HP:</strong>{' '}
-            The PS2 game doesn’t show exact enemy HP, and there’s no published HP table. Use the
-            weak points and attack tips below to plan your fights.
-          </p>
+          <div className="doc-card space-y-1.5 rounded-2xl p-4 text-xs text-[var(--ink-secondary)] md:col-span-2">
+            <p>
+              <strong className="text-[var(--ink-primary)]">Enemy HP:</strong> The PS2 game does
+              not display numeric enemy HP, and no official PS2 HP table is published. Use the weak
+              points and attack tips below to plan your fights.
+            </p>
+            <p>
+              <strong className="text-[var(--ink-primary)]">Stage Hazards (Non-Bestiary):</strong>{' '}
+              Manned Gun Turrets (snipe the soldier operating them), Red Proximity / Surveillance
+              Mines (shoot to clear barriers or score Ch. 9’s 99-point lift), and Blue/White Laser
+              Barricades (open with Cardkeys or by clearing the room) are stage hazards rather than
+              separate enemy types.
+            </p>
+          </div>
           {filteredBestiary.map((entry) => {
             const nameText =
               spoilerSafe && entry.spoilerAlias

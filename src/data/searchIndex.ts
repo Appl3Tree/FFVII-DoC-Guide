@@ -2,10 +2,13 @@ import type { NavTabId } from '../types/guide';
 import { resolveSpoilerString } from '../lib/spoilerText';
 import { WALKTHROUGH_STOPS } from './walkthroughData';
 import {
+  EX_HARD_S_RANK_LIST,
   EXTRA_CAPSULE_COLORS,
   G_REPORTS,
+  NORMAL_HARD_S_RANK_LIST,
   OMEGA_REPORTS,
   S_RANK_METRICS,
+  S_RANK_POINT_FORMULA,
 } from './collectiblesData';
 import { TRACKABLE_ITEMS } from './trackables';
 
@@ -103,6 +106,8 @@ export const CORE_SEARCH_DOCS: SearchDoc[] = [
             return '[[SPOILER:' + bossSpoilerAlias + '|' + enemy + ']]';
           }
           if (enemy === 'Omega Cocoon') return '[[SPOILER:Ch. 12 Finale Core|Omega Cocoon]]';
+          if (enemy === 'Omega Leaf') return '[[SPOILER:Ch. 12-1 Floating Spawn|Omega Leaf]]';
+          if (enemy === 'Omega Bud') return '[[SPOILER:Ch. 12 Core Spawn|Omega Bud]]';
           if (enemy === 'Weiss Empowered') return '[[SPOILER:Ch. 11 Final Boss|Weiss Empowered]]';
           if (enemy === 'Omega Weiss') return '[[SPOILER:Ch. 12 Final Boss|Omega Weiss]]';
           return enemy;
@@ -181,6 +186,20 @@ export const CORE_SEARCH_DOCS: SearchDoc[] = [
       badge: 'S-Rank',
     }),
   ),
+
+  makeDoc({
+    id: 'srank:tables',
+    title: 'All 13 Stages: Normal, Hard & Ex-Hard S-Rank Threshold Tables',
+    subtitle: S_RANK_POINT_FORMULA.overallCutoffs,
+    tab: 'collectibles',
+    targetId: 'srank-tables',
+    keywords:
+      's-rank normal hard ex-hard table chapter 5 8-1 11 12-1 12-2 700 points mako ' +
+      NORMAL_HARD_S_RANK_LIST.map((r) => `${r.stageLabel} ${r.targets} ${r.mako}`).join(' ') +
+      ' ' +
+      EX_HARD_S_RANK_LIST.map((r) => `${r.stageLabel} ${r.targets}`).join(' '),
+    badge: 'S-Rank',
+  }),
 
   ...EXTRA_CAPSULE_COLORS.map((c, idx) =>
     makeDoc({

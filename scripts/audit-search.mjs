@@ -39,6 +39,10 @@ try {
     'Death Penalty',
     'Stronghold Impervious',
     'Galian Beast',
+    'Beast Soldier',
+    'Twin Sentry',
+    'Red Saucer',
+    'Epiolnis',
   ];
 
   const failures = [];
@@ -46,7 +50,7 @@ try {
     if (searchDocs(all, q, 5, false).length === 0) failures.push(`Zero hits for: ${q}`);
   }
 
-  for (const secret of ['Genesis Rhapsodos', 'Omega Weiss', 'Weiss Empowered', 'Omega Cocoon', 'Weiss Slash']) {
+  for (const secret of ['Genesis Rhapsodos', 'Omega Weiss', 'Weiss Empowered', 'Omega Cocoon', 'Omega Leaf', 'Omega Bud', 'Weiss Slash']) {
     const safeHits = searchDocs(all, secret, 5, true);
     if (safeHits.length > 0) {
       failures.push(`Spoiler leaked under spoilerSafe=true for "${secret}": ${safeHits[0].id}`);

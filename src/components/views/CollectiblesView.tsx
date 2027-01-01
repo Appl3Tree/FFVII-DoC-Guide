@@ -5,8 +5,10 @@ import {
   EX_HARD_S_RANK_LIST,
   EXTRA_CAPSULE_COLORS,
   G_REPORTS,
+  NORMAL_HARD_S_RANK_LIST,
   OMEGA_REPORTS,
   S_RANK_METRICS,
+  S_RANK_POINT_FORMULA,
 } from '../../data/collectiblesData';
 import { CHAPTER_META } from '../../data/guideMeta';
 import { SpoilerText } from '../ui/SpoilerText';
@@ -45,13 +47,16 @@ export function CollectiblesView({
   onClearFocus,
 }: CollectiblesViewProps) {
   const [subTab, setSubTab] = useState<CollTab>('g-reports');
+  const [sRankMode, setSRankMode] = useState<'normal-hard' | 'ex-hard'>('normal-hard');
+  const activeSRankList =
+    sRankMode === 'normal-hard' ? NORMAL_HARD_S_RANK_LIST : EX_HARD_S_RANK_LIST;
 
   useEffect(() => {
     if (!focusRequest) return;
     const id = focusRequest.id;
     if (G_REPORTS.some((g) => g.id === id)) setSubTab('g-reports');
     else if (OMEGA_REPORTS.some((o) => o.id === id)) setSubTab('omega-reports');
-    else if (S_RANK_METRICS.some((m) => m.id === id)) setSubTab('s-rank');
+    else if (id === 'srank-tables' || S_RANK_METRICS.some((m) => m.id === id)) setSubTab('s-rank');
     else if (id.startsWith('extra-capsule-color-')) setSubTab('capsules');
 
     const timer = window.setTimeout(() => {
@@ -251,47 +256,91 @@ export function CollectiblesView({
             ))}
           </div>
 
-          <div className="doc-card rounded-2xl p-5 text-xs">
-            <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-              All 13 Scored Stages — Ex-Hard S-Rank Threshold Table
-            </h2>
-            <p className="mt-1 text-[var(--ink-secondary)]">
-              Chapter 7 (<em>The Shera</em>) has no score screen. Every stage’s target for the{' '}
-              <strong>Times KO’d</strong> category is 0. These are the goals for earning an S in
-              each category; you can earn an overall S without getting an S in every category.
+          <div className="doc-callout-brass rounded-xl p-4 text-xs text-[var(--ink-primary)]">
+            <p className="font-semibold">{S_RANK_POINT_FORMULA.categoryPoints}</p>
+            <p className="mt-1 font-mono text-[11px] text-[var(--accent-brass)]">
+              {S_RANK_POINT_FORMULA.overallCutoffs}
             </p>
+            <p className="mt-1 text-[var(--ink-secondary)]">{S_RANK_POINT_FORMULA.note}</p>
+          </div>
+
+          <div id="srank-tables" className="doc-card rounded-2xl p-5 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+                  All 13 Scored Stages —{' '}
+                  {sRankMode === 'normal-hard'
+                    ? 'Normal & Hard S-Rank Threshold Table'
+                    : 'Ex-Hard S-Rank Threshold Table'}
+                </h2>
+                <p className="mt-1 text-[var(--ink-secondary)]">
+                  Chapter 7 (<em>The Shera</em>) has no score screen, and{' '}
+                  <strong>Times KO’d</strong> is always <strong>0</strong> for S-Rank. Hitting the
+                  exact number counts as an S in-game; cells marked with <strong>*</strong> or{' '}
+                  <strong>(reported)</strong> are explained in the notes below.
+                </p>
+              </div>
+              <div role="group" aria-label="Select S-Rank difficulty table" className="flex gap-1.5">
+                <button
+                  type="button"
+                  aria-pressed={sRankMode === 'normal-hard'}
+                  onClick={() => setSRankMode('normal-hard')}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-semibold ${
+                    sRankMode === 'normal-hard'
+                      ? 'tab-pill-active'
+                      : 'border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--ink-secondary)]'
+                  }`}
+                >
+                  Normal &amp; Hard
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={sRankMode === 'ex-hard'}
+                  onClick={() => setSRankMode('ex-hard')}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-semibold ${
+                    sRankMode === 'ex-hard'
+                      ? 'tab-pill-active'
+                      : 'border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--ink-secondary)]'
+                  }`}
+                >
+                  Ex-Hard
+                </button>
+              </div>
+            </div>
             <div className="mt-3 overflow-x-auto">
-              <table className="w-full min-w-[760px] border-collapse text-left font-mono text-[11px]">
+              <table className="w-full min-w-[760px] border-collapse text-left font-mono text-[11px] tabular-nums">
                 <thead>
                   <tr className="border-b border-[var(--border-strong)] text-[var(--accent-brass)]">
-                    <th className="py-2 pr-3">Stage</th>
-                    <th className="px-2 py-2">Targets</th>
-                    <th className="px-2 py-2">Accuracy</th>
-                    <th className="px-2 py-2">Damage</th>
-                    <th className="px-2 py-2">Crits</th>
-                    <th className="px-2 py-2">Chains</th>
-                    <th className="px-2 py-2">Items</th>
-                    <th className="px-2 py-2">Magic</th>
-                    <th className="px-2 py-2">Mako</th>
-                    <th className="px-2 py-2">Time</th>
+                    <th scope="col" className="py-2 pr-3">Stage</th>
+                    <th scope="col" className="whitespace-nowrap px-2 py-2">Targets</th>
+                    <th scope="col" className="whitespace-nowrap px-2 py-2">Accuracy</th>
+                    <th scope="col" className="whitespace-nowrap px-2 py-2">Damage</th>
+                    <th scope="col" className="whitespace-nowrap px-2 py-2">Crits</th>
+                    <th scope="col" className="whitespace-nowrap px-2 py-2">Chains</th>
+                    <th scope="col" className="whitespace-nowrap px-2 py-2">Items</th>
+                    <th scope="col" className="whitespace-nowrap px-2 py-2">Magic</th>
+                    <th scope="col" className="whitespace-nowrap px-2 py-2">Mako</th>
+                    <th scope="col" className="whitespace-nowrap px-2 py-2">Time</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {EX_HARD_S_RANK_LIST.map((row) => (
+                  {activeSRankList.map((row) => (
                     <tr
                       key={row.stage}
                       className="border-b border-[var(--border-subtle)] text-[var(--ink-primary)] last:border-none"
                     >
-                      <td className="py-2 pr-3 font-sans font-semibold">{row.stageLabel}</td>
-                      <td className="px-2 py-2">{row.targets}</td>
-                      <td className="px-2 py-2">{row.accuracy}</td>
-                      <td className="px-2 py-2">{row.damage}</td>
-                      <td className="px-2 py-2">{row.crits}</td>
-                      <td className="px-2 py-2">{row.chains}</td>
-                      <td className="px-2 py-2">{row.items}</td>
-                      <td className="px-2 py-2">{row.magic}</td>
-                      <td className="px-2 py-2">{row.mako}</td>
-                      <td className="px-2 py-2">{row.time}</td>
+                      <td className="whitespace-nowrap py-2 pr-3 font-sans font-semibold">
+                        {row.stageLabel}
+                      </td>
+                      <td className="whitespace-nowrap px-2 py-2">{row.targets}</td>
+                      <td className="whitespace-nowrap px-2 py-2">{row.accuracy}</td>
+                      <td className="whitespace-nowrap px-2 py-2">{row.damage}</td>
+                      <td className="whitespace-nowrap px-2 py-2">{row.crits}</td>
+                      <td className="whitespace-nowrap px-2 py-2">{row.chains}</td>
+                      <td className="whitespace-nowrap px-2 py-2">{row.items}</td>
+                      <td className="whitespace-nowrap px-2 py-2">{row.magic}</td>
+                      <td className="whitespace-nowrap px-2 py-2">{row.mako}</td>
+                      <td className="whitespace-nowrap px-2 py-2">{row.time}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -299,10 +348,12 @@ export function CollectiblesView({
             </div>
             <details className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-3">
               <summary className="cursor-pointer font-mono text-xs font-bold text-[var(--accent-crimson)]">
-                Normal / Hard Differences &amp; Stage Notes
+                {sRankMode === 'normal-hard'
+                  ? 'Stage Notes & Mako Counts (Normal & Hard)'
+                  : 'Ex-Hard Changes & Stage Notes'}
               </summary>
               <ul className="mt-2 space-y-1.5 border-t border-[var(--border-subtle)] pt-2 text-[var(--ink-secondary)]">
-                {EX_HARD_S_RANK_LIST.map((row) =>
+                {activeSRankList.map((row) =>
                   row.normalHardNote ? (
                     <li key={row.stage}>
                       <strong className="text-[var(--ink-primary)]">{row.stageLabel}:</strong>{' '}
@@ -310,16 +361,22 @@ export function CollectiblesView({
                     </li>
                   ) : null,
                 )}
+                <li>
+                  <strong className="text-[var(--ink-primary)]">Original JP (2006) Note:</strong>{' '}
+                  The original Japanese release graded <em>Limit Break Used</em> instead of{' '}
+                  <em>Magic Cast</em> and used stricter damage/item cutoffs (for example, Ch. 1 Hard
+                  required ≤599 Damage and 0 Items Used).
+                </li>
               </ul>
             </details>
             <div className="mt-3 space-y-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-3 font-mono text-[11px] text-[var(--ink-secondary)]">
               <p>
-                <strong className="text-[var(--ink-primary)]">Cumulative S (Ex-Hard):</strong>{' '}
-                {CUMULATIVE_S_RANK_SUMMARY.exHard}
-              </p>
-              <p>
                 <strong className="text-[var(--ink-primary)]">Cumulative S (Normal/Hard):</strong>{' '}
                 {CUMULATIVE_S_RANK_SUMMARY.normalHard}
+              </p>
+              <p>
+                <strong className="text-[var(--ink-primary)]">Cumulative S (Ex-Hard):</strong>{' '}
+                {CUMULATIVE_S_RANK_SUMMARY.exHard}
               </p>
             </div>
           </div>

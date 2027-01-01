@@ -151,11 +151,18 @@ export interface ExtraMissionEntry {
   tip: string;
 }
 
+export type BestiaryCategory =
+  | 'Story Boss'
+  | 'Deepground Troops'
+  | 'Turrets & Security'
+  | 'Mechs & Aircraft'
+  | 'Wildlife & Mutants';
+
 export interface BestiaryEntry {
   id: string;
   name: string;
   spoilerAlias?: string;
-  category: 'Story Boss' | 'Deepground Enemy' | 'Rare / Extra Mission';
+  category: BestiaryCategory;
   chapters: string;
   weakPoint: string;
   keyAttacks: string;

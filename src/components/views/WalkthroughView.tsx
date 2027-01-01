@@ -22,6 +22,8 @@ interface WalkthroughViewProps {
 const ENEMY_SPOILER_ALIASES: Record<string, string> = {
   'Omega Weiss': 'Ch. 12 Final Boss',
   'Omega Cocoon': 'Ch. 12 Finale Core',
+  'Omega Leaf': 'Ch. 12-1 Floating Spawn',
+  'Omega Bud': 'Ch. 12 Core Spawn',
   'Weiss Empowered': 'Ch. 11 Final Boss',
 };
 
